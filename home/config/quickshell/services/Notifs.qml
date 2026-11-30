@@ -212,7 +212,17 @@ Singleton {
     
     // Clear all notifications
     function clearAll() {
-        notifications.forEach(n => n.close());
+        const toDelete = [...notifications];
+        notifications = [];
+        toDelete.forEach(n => {
+            if (!n) return;
+            try {
+                if (n.notification && typeof n.notification.dismiss === "function") {
+                    n.notification.dismiss();
+                }
+            } catch (e) {}
+            n.destroy();
+        });
         markAllRead()
         QsServices.Logger.info("Notifs", "All notifications cleared")
     }

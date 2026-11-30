@@ -116,6 +116,7 @@ Item {
                         primaryColor: root.cPrimary
                         onSurfaceColor: root.cOnSurface
                         onSurfaceVariantColor: root.cOnSurfaceVariant
+                        onCloseCallback: () => notifs.deleteNotification(notifDelegate.modelData)
                     }
                 }
 

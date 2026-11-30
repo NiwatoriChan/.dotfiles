@@ -590,6 +590,20 @@ hl.window_rule({
 })
 
 hl.window_rule({
+    name = "discord-blur",
+    match = { class = "^([Dd]iscord|vesktop|WebCord)$" },
+    no_blur = false,
+    opacity = "0.90 0.80",
+})
+
+hl.window_rule({
+    name = "ferdium-blur",
+    match = { class = "^([Ff]erdium)$" },
+    no_blur = false,
+    opacity = "0.90 0.80",
+})
+
+hl.window_rule({
     name = "blueman-blur",
     match = { class = "blueman-manager" },
     no_blur = false,

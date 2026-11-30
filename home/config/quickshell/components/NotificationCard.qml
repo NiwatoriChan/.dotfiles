@@ -24,6 +24,7 @@ Item {
     property color surfaceContainerHighColor: pywal?.surfaceContainerHigh ?? "#1a1a1a"
 
     property var pywal: null
+    property var onCloseCallback: null
 
     function urgencyColor(urgency) {
         if (urgency === 2) return errorColor
@@ -176,8 +177,11 @@ Item {
                     hoverEnabled: true
                     cursorShape: Qt.PointingHandCursor
                     onClicked: {
-                        if (root.notification && root.notification.close)
+                        if (root.onCloseCallback) {
+                            root.onCloseCallback()
+                        } else if (root.notification && root.notification.close) {
                             root.notification.close()
+                        }
                     }
                 }
             }
