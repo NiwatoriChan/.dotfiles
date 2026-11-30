@@ -67,8 +67,41 @@ if command -v pacman &> /dev/null; then
         echo -e "${GREEN}✓ QuickShell found.${NC}"
     fi
 
+elif command -v apt-get &> /dev/null; then
+    echo -e "${BLUE}📦 Detected Debian/Ubuntu. Checking dependencies...${NC}"
+    APT_PACKAGES=(
+        "jq"
+        "wl-clipboard"
+        "grim"
+        "slurp"
+        "brightnessctl"
+        "pamixer"
+        "playerctl"
+        "libnotify-bin"
+        "wf-recorder"
+        "upower"
+        "power-profiles-daemon"
+    )
+    TO_INSTALL=()
+    for pkg in "${APT_PACKAGES[@]}"; do
+        if ! dpkg -s "$pkg" &> /dev/null; then
+            TO_INSTALL+=("$pkg")
+        fi
+    done
+
+    if [ ${#TO_INSTALL[@]} -gt 0 ]; then
+        echo -e "${BLUE}Installing missing packages: ${TO_INSTALL[*]}${NC}"
+        if sudo apt-get update && sudo apt-get install -y "${TO_INSTALL[@]}"; then
+            echo -e "${GREEN}✓ Dependencies installed.${NC}"
+        else
+            echo -e "${RED}✗ Failed to install some dependencies.${NC}"
+        fi
+    else
+        echo -e "${GREEN}✓ Core dependencies already installed.${NC}"
+    fi
+
 else
-    echo -e "${BLUE}⚠️ Not on Arch Linux? Please install dependencies manually (see README.md).${NC}"
+    echo -e "${BLUE}⚠️ Unsupported package manager. Please install dependencies manually (see README.md).${NC}"
 fi
 
 # 2. Setup Pywal
@@ -120,6 +153,6 @@ if [ -d "$SUDOERS_DIR" ]; then
 fi
 
 # 5. Make scripts executable
-chmod +x reload-quickshell.sh
+chmod +x "$(dirname "$0")/reload-quickshell.sh"
 
 echo -e "${GREEN}✅ Setup complete! Run ./reload-quickshell.sh to start.${NC}"

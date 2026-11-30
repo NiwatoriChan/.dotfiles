@@ -347,6 +347,12 @@ hl.animation({ leaf = "zoomFactor",    enabled = true,  speed = 7,    bezier = "
 local is_nixos = io.open("/etc/NIXOS", "r")
 if is_nixos then
     is_nixos:close()
+else
+    local home = os.getenv("HOME") or ""
+    local path = os.getenv("PATH") or "/usr/local/bin:/usr/bin:/bin"
+    if home ~= "" and not path:find(home .. "/.nix-profile/bin", 1, true) then
+        hl.env("PATH", home .. "/.nix-profile/bin:" .. path)
+    end
 end
 local mainMod = is_nixos and "SUPER" or "ALT"
 local secondaryMod = (mainMod == "ALT") and "CTRL" or "ALT"
