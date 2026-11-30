@@ -75,7 +75,14 @@ if [ -x "$GPU_SETUP" ]; then
   sudo "$GPU_SETUP"
 fi
 
-# 5. Register Hyprland Wayland session for display managers (SDDM, GDM, etc.)
+# 5. Run Quickshell setup
+QUICKSHELL_SETUP="$DOTFILES_DIR/home/config/quickshell/setup.sh"
+if [ -f "$QUICKSHELL_SETUP" ]; then
+  echo "==> Running Quickshell setup..."
+  bash "$QUICKSHELL_SETUP"
+fi
+
+# 6. Register Hyprland Wayland session for display managers (SDDM, GDM, etc.)
 if [ -d /usr/share/wayland-sessions ]; then
   echo "==> Registering Hyprland Nix session in /usr/share/wayland-sessions/hyprland-nix.desktop..."
   sudo tee /usr/share/wayland-sessions/hyprland-nix.desktop >/dev/null << EOF
