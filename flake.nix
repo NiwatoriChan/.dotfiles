@@ -160,6 +160,43 @@
           ];
         };
 
+      # Build a standalone Home-Manager configuration (for non-NixOS Linux).
+      #   system        – target platform
+      #   nixpkgs'/hm   – channel and Home-Manager flavour (26.11 for Hyprland 0.57+ Lua support)
+      #   modules       – Home-Manager modules to include
+      #   username      – optional username override (defaults to home/common/default.nix)
+      #   homeDirectory – optional home directory override
+      mkHome =
+        {
+          system ? "x86_64-linux",
+          nixpkgs' ? nixpkgs-26_11,
+          hm ? home-manager-26_11,
+          modules,
+          username ? null,
+          homeDirectory ? null,
+        }:
+        let
+          pkgs = import nixpkgs' {
+            inherit system;
+            config.allowUnfree = true;
+            config.permittedInsecurePackages = insecurePackages;
+          };
+          sharedArgs = sharedArgsFor system;
+        in
+        hm.lib.homeManagerConfiguration {
+          inherit pkgs;
+          extraSpecialArgs = sharedArgs;
+          modules =
+            modules
+            ++ nixpkgs'.lib.optional (username != null || homeDirectory != null) (
+              { lib, ... }:
+              {
+                home.username = lib.mkIf (username != null) (lib.mkForce username);
+                home.homeDirectory = lib.mkIf (homeDirectory != null) (lib.mkForce homeDirectory);
+              }
+            );
+        };
+
       supportedSystems = [
         "x86_64-linux"
         "aarch64-linux"
@@ -225,17 +262,39 @@
         };
       };
 
+      homeConfigurations = {
+        # --- Standalone Hyprland on any Linux (x86_64 default) ---
+        "niwatorichan" = mkHome {
+          modules = [ ./home/hyprland-linux.nix ];
+        };
+        "niwatorichan@x86_64-linux" = mkHome {
+          system = "x86_64-linux";
+          modules = [ ./home/hyprland-linux.nix ];
+        };
+        "niwatorichan@aarch64-linux" = mkHome {
+          system = "aarch64-linux";
+          modules = [ ./home/hyprland-linux.nix ];
+        };
+      };
+
       formatter = forAllSystems (pkgs: pkgs.nixfmt);
 
-      # `nix flake check` builds every host of the current platform.
+      # `nix flake check` builds every host and standalone home config of the current platform.
       # Use `nix flake check --no-build` for a fast evaluation-only pass.
       checks = forAllSystems (
         pkgs:
-        nixpkgs.lib.mapAttrs' (n: c: nixpkgs.lib.nameValuePair "host-${n}" c.config.system.build.toplevel) (
+        (nixpkgs.lib.mapAttrs' (n: c: nixpkgs.lib.nameValuePair "host-${n}" c.config.system.build.toplevel)
+          (
+            nixpkgs.lib.filterAttrs (
+              _: c: c.pkgs.stdenv.hostPlatform.system == pkgs.stdenv.hostPlatform.system
+            ) self.nixosConfigurations
+          )
+        )
+        // (nixpkgs.lib.mapAttrs' (n: c: nixpkgs.lib.nameValuePair "home-${n}" c.activationPackage) (
           nixpkgs.lib.filterAttrs (
             _: c: c.pkgs.stdenv.hostPlatform.system == pkgs.stdenv.hostPlatform.system
-          ) self.nixosConfigurations
-        )
+          ) self.homeConfigurations
+        ))
       );
 
       devShells = forAllSystems (pkgs: {

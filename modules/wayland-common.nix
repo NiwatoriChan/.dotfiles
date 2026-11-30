@@ -136,6 +136,7 @@
 
     # Set pointer cursor to Breeze (from KDE)
     home.pointerCursor = {
+      enable = true;
       gtk.enable = true;
       package = pkgs.kdePackages.breeze;
       name = "breeze_cursors";

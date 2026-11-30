@@ -68,3 +68,37 @@ programs.git = {
 Located in `home/common/packages.nix`, this file provides an empty slot for user-level packages. 
 > [!TIP]
 > Use this file to install CLI utilities or user-specific graphical apps that you want isolated to your user account without modifying the system-level packages in `/hosts/common/packages.nix`.
+
+---
+
+## 🐧 Standalone Hyprland on Any Linux
+
+For non-NixOS Linux distributions (Arch, Fedora, Ubuntu, Debian, etc.), `home/hyprland-linux.nix` provides a standalone Home Manager profile exposed via `homeConfigurations` in `flake.nix` without affecting any NixOS host configuration.
+
+### Apply the Configuration
+
+With Nix (flakes enabled) installed on any Linux distro:
+
+```bash
+# First-time bootstrap (if home-manager is not yet installed)
+nix run home-manager/master -- switch --flake ~/.dotfiles#niwatorichan
+
+# Subsequent updates (or simply run the `update` zsh alias)
+home-manager switch --flake ~/.dotfiles#niwatorichan
+```
+
+Available targets:
+- `#niwatorichan` (defaults to `x86_64-linux`)
+- `#niwatorichan@x86_64-linux`
+- `#niwatorichan@aarch64-linux`
+
+### First-Time GPU Setup (Non-NixOS)
+
+`targets.genericLinux.gpu.enable` is enabled so Nix-built OpenGL/Vulkan applications (Hyprland, Kitty, Quickshell) can use GPU acceleration on non-NixOS systems. After running `home-manager switch`, run the `sudo /nix/store/.../bin/non-nixos-gpu-setup` command printed in the output (once, or whenever drivers update).
+
+For proprietary NVIDIA drivers, configure `targets.genericLinux.gpu.nvidia` in `home/hyprland-linux.nix` with your host driver version and hash.
+
+### Starting Hyprland
+
+- **From a TTY**: run `Hyprland` (installed into `~/.nix-profile/bin`).
+- **From a Display Manager (SDDM/GDM/greetd)**: create `/usr/share/wayland-sessions/hyprland-nix.desktop` pointing `Exec=` to `/home/niwatorichan/.nix-profile/bin/Hyprland`.
