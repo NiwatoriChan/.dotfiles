@@ -70,8 +70,14 @@
   # Dconf — required for Home Manager GTK / desktop configuration
   programs.dconf.enable = true;
 
-  # Polkit — required for privilege escalation
-  security.polkit.enable = true;
+  # Polkit — required for privilege escalation (pkexec setuid wrapper is opt-in since NixOS 26.11)
+  security.polkit =
+    {
+      enable = true;
+    }
+    // lib.optionalAttrs (options.security.polkit ? enablePkexecWrapper) {
+      enablePkexecWrapper = true;
+    };
 
   # SSD TRIM (weekly via systemd timer)
   services.fstrim.enable = true;

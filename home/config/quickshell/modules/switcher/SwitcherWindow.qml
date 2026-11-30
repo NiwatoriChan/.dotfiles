@@ -158,6 +158,19 @@ PanelWindow {
             resolved = directMap[lowerApp]
         }
 
+        // Exact DesktopEntry match (respects desktop entry Icon= overrides)
+        if (!resolved && cleanApp) {
+            try {
+                const exactDe = DesktopEntries.byId(cleanApp)
+                if (exactDe && exactDe.icon) {
+                    candidates.push(exactDe.icon)
+                    if (!exactDe.icon.startsWith("/") && !exactDe.icon.startsWith("file://")) {
+                        candidates.push(exactDe.icon.toLowerCase())
+                    }
+                }
+            } catch (e) {}
+        }
+
         // 2. Steam App ID mapping: steam_app_<id> -> steam_icon_<id>
         if (!resolved && cleanApp.startsWith("steam_app_")) {
             const steamId = cleanApp.replace("steam_app_", "")
@@ -236,26 +249,28 @@ PanelWindow {
         }
 
         // Try resolving each candidate
-        for (let j = 0; j < candidates.length; ++j) {
-            const cand = candidates[j]
-            if (!cand) continue
+        if (!resolved) {
+            for (let j = 0; j < candidates.length; ++j) {
+                const cand = candidates[j]
+                if (!cand) continue
 
-            // Direct path
-            if (cand.startsWith("/") || cand.startsWith("file://")) {
-                resolved = cand
-                break
-            }
+                // Direct path
+                if (cand.startsWith("/") || cand.startsWith("file://")) {
+                    resolved = cand
+                    break
+                }
 
-            // Quickshell iconPath lookup
-            const p = Quickshell.iconPath(cand, true)
-            if (p) {
-                resolved = p
-                break
-            }
+                // Quickshell iconPath lookup
+                const p = Quickshell.iconPath(cand, true)
+                if (p) {
+                    resolved = p
+                    break
+                }
 
-            if (directMap[cand]) {
-                resolved = directMap[cand]
-                break
+                if (directMap[cand]) {
+                    resolved = directMap[cand]
+                    break
+                }
             }
         }
 
@@ -289,7 +304,7 @@ PanelWindow {
         }
 
         // 5. File Manager
-        if (cleanApp.includes("thunar") || cleanApp.includes("dolphin") || cleanApp.includes("nautilus") || cleanApp.includes("files")) {
+        if (cleanApp.includes("thunar") || cleanApp.includes("dolphin") || cleanApp.includes("nautilus") || cleanApp.includes("files") || cleanApp.includes("luciole")) {
             return { icon: "󰉋", isMdi: true } // Folder
         }
 

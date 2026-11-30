@@ -127,7 +127,7 @@ local menu        = "quickshell ipc call launcher toggle"
 ---- AUTOSTART ----
 -------------------
 
-hl.on("hyprland.start", function () 
+hl.on("hyprland.start", function ()
     hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
     hl.exec_cmd("systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
     hl.exec_cmd("systemctl --user restart xdg-desktop-portal-hyprland")
@@ -205,15 +205,42 @@ hl.config({
             color        = 0xee1a1a1a,
         },
 
-        -- Frosted glass blur matching MangoWM settings (size 6, passes 2)
+        -- Frosted glass blur (0.57 variant + proportional; old config kept in comments below)
         blur = {
             enabled        = true,
             size           = 6,
             passes         = 2,
+            variant        = "heat_shimmer",
+            proportional   = true,
             vibrancy       = 0.1696,
             popups         = false,
             ignore_opacity = true,
             xray           = false, -- Allows blur to render over other windows underneath
+        },
+        -- Old blur config (pre-0.57):
+        -- blur = {
+        --     enabled        = true,
+        --     size           = 6,
+        --     passes         = 2,
+        --     vibrancy       = 0.1696,
+        --     popups         = false,
+        --     ignore_opacity = true,
+        --     xray           = false,
+        -- },
+
+        -- Compiz-style window wobble (0.57)
+        wobble = {
+            enabled   = true,
+            intensity = 0.25,
+        },
+
+        -- Gradient window inner glow (0.56)
+        glow = {
+            enabled        = true,
+            range          = 6,
+            render_power   = 2,
+            color          = { colors = { 0x4433ccff, 0x4400ff99 }, angle = 45 },
+            color_inactive = { colors = { 0x18555555, 0x18111111 }, angle = 45 },
         },
     },
 
@@ -327,6 +354,10 @@ hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("quickshell ipc call wallpaper toggle"))
 hl.bind(mainMod .. " + C", hl.dsp.exec_cmd("quickshell ipc call controlcenter toggle"))
 hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("quickshell ipc call dashboard toggle"))
+
+-- Scrolling Layout (0.56)
+hl.bind(mainMod .. " + ALT + C", hl.dsp.exec_cmd("hyprctl dispatch layoutmsg fit_into_view"))
+hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("hyprctl dispatch layoutmsg fit_expand"))
 -- Application Switcher (Alt+Tab / Super+Tab)
 hl.bind("ALT + Tab", hl.dsp.exec_cmd("quickshell ipc call switcher next; hyprctl dispatch submap switcher"))
 hl.bind("ALT + SHIFT + Tab", hl.dsp.exec_cmd("quickshell ipc call switcher prev; hyprctl dispatch submap switcher"))

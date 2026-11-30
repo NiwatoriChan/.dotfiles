@@ -1,28 +1,28 @@
 --- a/Components/Input.qml
 +++ b/Components/Input.qml
-@@ -243,7 +243,7 @@
+@@ -271,7 +271,7 @@
              }
-             
-             onAccepted: config.AllowUppercaseLettersInUsernames == "false" ? sddm.login(username.text.toLowerCase(), password.text, sessionSelect.selectedSession) : sddm.login(username.text, password.text, sessionSelect.selectedSession)
+ 
+             onAccepted: triggerLogin()
 -            KeyNavigation.down: passwordIcon
 +            KeyNavigation.down: password
  
              states: [
                  State {
-@@ -269,79 +269,6 @@
+@@ -297,79 +297,6 @@
          width: parent.width / 2
          anchors.horizontalCenter: parent.horizontalCenter
-         
+ 
 -        Button {
 -            id: passwordIcon
--            
+-
 -            height: parent.height
 -            width: selectUser.height * 1
 -            anchors.left: parent.left
 -            anchors.leftMargin: selectUser.height * 0
 -            anchors.verticalCenter: parent.verticalCenter
 -            z: 2
--            
+-
 -            icon.height: parent.height * 0.25
 -            icon.width: parent.height * 0.25
 -            icon.color: config.PasswordIconColor
@@ -89,7 +89,7 @@
  
          TextField {
              id: password
-@@ -354,7 +281,7 @@
+@@ -382,7 +309,7 @@
              font.bold: true
              color: config.PasswordFieldTextColor
              focus: config.PasswordFocus == "true" ? true : false

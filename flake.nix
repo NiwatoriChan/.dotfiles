@@ -14,11 +14,19 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs-26_11.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     home-manager = {
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    # Home-Manager has not branched `release-26.11` yet (`master` currently targets 26.11).
+    # Switch this to `github:nix-community/home-manager/release-26.11` once branched.
+    home-manager-26_11 = {
+      url = "github:nix-community/home-manager/master";
+      inputs.nixpkgs.follows = "nixpkgs-26_11";
     };
 
     home-manager-unstable = {
@@ -57,8 +65,10 @@
     {
       self,
       nixpkgs,
+      nixpkgs-26_11,
       nixpkgs-unstable,
       home-manager,
+      home-manager-26_11,
       home-manager-unstable,
       ...
     }@inputs:
@@ -162,6 +172,8 @@
         # --- PotatoMonster — MangoWM Desktop ---
         PotatoMonster = mkHost {
           name = "PotatoMonster";
+          nixpkgs' = nixpkgs-26_11;
+          hm = home-manager-26_11;
           hostDir = ./hosts/potatomonster;
           homeFile = ./home/potatomonster.nix;
           extraModules = [
@@ -184,6 +196,8 @@
         # --- PwPoulet — KDE Plasma 6 Desktop ---
         PwPoulet = mkHost {
           name = "PwPoulet";
+          nixpkgs' = nixpkgs-26_11;
+          hm = home-manager-26_11;
           hostDir = ./hosts/pwpoulet;
           homeFile = ./home/pwpoulet.nix;
           extraModules = [ sharedKernelAndCache ];

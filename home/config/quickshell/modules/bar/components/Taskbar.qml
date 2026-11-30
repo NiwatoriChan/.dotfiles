@@ -124,6 +124,19 @@ Item {
             resolved = directMap[lowerApp];
         }
 
+        // Exact DesktopEntry match (respects desktop entry Icon= overrides)
+        if (!resolved && cleanApp) {
+            try {
+                const exactDe = DesktopEntries.byId(cleanApp);
+                if (exactDe && exactDe.icon) {
+                    candidates.push(exactDe.icon);
+                    if (!exactDe.icon.startsWith("/") && !exactDe.icon.startsWith("file://")) {
+                        candidates.push(exactDe.icon.toLowerCase());
+                    }
+                }
+            } catch (e) {}
+        }
+
         // Steam app mapping
         if (!resolved && cleanApp.startsWith("steam_app_")) {
             const steamId = cleanApp.replace("steam_app_", "");
@@ -200,24 +213,26 @@ Item {
             candidates.push("input-gaming");
         }
 
-        for (let j = 0; j < candidates.length; ++j) {
-            const cand = candidates[j];
-            if (!cand) continue;
+        if (!resolved) {
+            for (let j = 0; j < candidates.length; ++j) {
+                const cand = candidates[j];
+                if (!cand) continue;
 
-            if (cand.startsWith("/") || cand.startsWith("file://")) {
-                resolved = cand;
-                break;
-            }
+                if (cand.startsWith("/") || cand.startsWith("file://")) {
+                    resolved = cand;
+                    break;
+                }
 
-            const p = Quickshell.iconPath(cand, true);
-            if (p) {
-                resolved = p;
-                break;
-            }
+                const p = Quickshell.iconPath(cand, true);
+                if (p) {
+                    resolved = p;
+                    break;
+                }
 
-            if (directMap[cand]) {
-                resolved = directMap[cand];
-                break;
+                if (directMap[cand]) {
+                    resolved = directMap[cand];
+                    break;
+                }
             }
         }
 
@@ -248,7 +263,7 @@ Item {
         if (cleanApp.includes("antigravity") || cleanApp.includes("code") || cleanApp.includes("zed") || cleanApp.includes("editor")) {
             return { icon: "󰨞", isMdi: true };
         }
-        if (cleanApp.includes("thunar") || cleanApp.includes("dolphin") || cleanApp.includes("nautilus") || cleanApp.includes("files")) {
+        if (cleanApp.includes("thunar") || cleanApp.includes("dolphin") || cleanApp.includes("nautilus") || cleanApp.includes("files") || cleanApp.includes("luciole")) {
             return { icon: "󰉋", isMdi: true };
         }
         if (cleanApp.includes("mpv") || cleanApp.includes("vlc") || cleanApp.includes("spotify")) {
