@@ -344,7 +344,11 @@ hl.animation({ leaf = "zoomFactor",    enabled = true,  speed = 7,    bezier = "
 ---- KEYBINDINGS ----
 ---------------------
 
-local mainMod = "SUPER"
+local is_nixos = io.open("/etc/NIXOS", "r")
+if is_nixos then
+    is_nixos:close()
+end
+local mainMod = is_nixos and "SUPER" or "ALT"
 
 -- Launchers
 hl.bind(mainMod .. " + space", hl.dsp.exec_cmd(menu))
@@ -396,10 +400,10 @@ hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ action = "toggle" }))
 hl.bind(mainMod .. " + G", hl.dsp.window.float({ action = "toggle" }))
 
 -- Column/Window Focus & Window Moving (Horizontal)
-hl.bind("CTRL + SUPER + left", hl.dsp.layout("move -col"))
-hl.bind("CTRL + SUPER + right", hl.dsp.layout("move +col"))
-hl.bind("CTRL + SUPER + SHIFT + left", hl.dsp.layout("swapcol l"))
-hl.bind("CTRL + SUPER + SHIFT + right", hl.dsp.layout("swapcol r"))
+hl.bind("CTRL + " .. mainMod .. " + left", hl.dsp.layout("move -col"))
+hl.bind("CTRL + " .. mainMod .. " + right", hl.dsp.layout("move +col"))
+hl.bind("CTRL + " .. mainMod .. " + SHIFT + left", hl.dsp.layout("swapcol l"))
+hl.bind("CTRL + " .. mainMod .. " + SHIFT + right", hl.dsp.layout("swapcol r"))
 
 -- Sizing Preset Switch (Niri-style cycle between 50%, 80%, 100%)
 hl.bind(mainMod .. " + M", hl.dsp.layout("colresize +conf"))
@@ -409,10 +413,10 @@ hl.bind(mainMod .. " + SHIFT + left", hl.dsp.layout("colresize -0.05"))
 hl.bind(mainMod .. " + SHIFT + right", hl.dsp.layout("colresize +0.05"))
 
 -- Workspace Navigation (Vertical Emulation)
-hl.bind("CTRL + SUPER + up", hl.dsp.focus({ workspace = "-1" }))
-hl.bind("CTRL + SUPER + down", hl.dsp.focus({ workspace = "+1" }))
-hl.bind("CTRL + SUPER + SHIFT + up", hl.dsp.window.move({ workspace = "-1" }))
-hl.bind("CTRL + SUPER + SHIFT + down", hl.dsp.window.move({ workspace = "+1" }))
+hl.bind("CTRL + " .. mainMod .. " + up", hl.dsp.focus({ workspace = "-1" }))
+hl.bind("CTRL + " .. mainMod .. " + down", hl.dsp.focus({ workspace = "+1" }))
+hl.bind("CTRL + " .. mainMod .. " + SHIFT + up", hl.dsp.window.move({ workspace = "-1" }))
+hl.bind("CTRL + " .. mainMod .. " + SHIFT + down", hl.dsp.window.move({ workspace = "+1" }))
 
 -- Switching / Moving using numbers 1 to 10
 for i = 1, 10 do
