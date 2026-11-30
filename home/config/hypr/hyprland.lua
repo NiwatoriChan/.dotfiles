@@ -349,6 +349,7 @@ if is_nixos then
     is_nixos:close()
 end
 local mainMod = is_nixos and "SUPER" or "ALT"
+local secondaryMod = (mainMod == "ALT") and "CTRL" or "ALT"
 
 -- Launchers
 hl.bind(mainMod .. " + space", hl.dsp.exec_cmd(menu))
@@ -360,7 +361,7 @@ hl.bind(mainMod .. " + C", hl.dsp.exec_cmd("quickshell ipc call controlcenter to
 hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("quickshell ipc call dashboard toggle"))
 
 -- Scrolling Layout (0.56)
-hl.bind(mainMod .. " + ALT + C", hl.dsp.exec_cmd("hyprctl dispatch layoutmsg fit_into_view"))
+hl.bind(mainMod .. " + " .. secondaryMod .. " + C", hl.dsp.exec_cmd("hyprctl dispatch layoutmsg fit_into_view"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("hyprctl dispatch layoutmsg fit_expand"))
 -- Application Switcher (Alt+Tab / Super+Tab)
 hl.bind("ALT + Tab", hl.dsp.exec_cmd("quickshell ipc call switcher next; hyprctl dispatch submap switcher"))
@@ -428,7 +429,7 @@ end
 -- Mouse Bindings
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
-hl.bind(mainMod .. " + ALT + mouse:272", hl.dsp.window.resize(), { mouse = true })
+hl.bind(mainMod .. " + " .. secondaryMod .. " + mouse:272", hl.dsp.window.resize(), { mouse = true })
 
 -- Hardware / Media Keys
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
