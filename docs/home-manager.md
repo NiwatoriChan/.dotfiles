@@ -100,5 +100,5 @@ For proprietary NVIDIA drivers, configure `targets.genericLinux.gpu.nvidia` in `
 
 ### Starting Hyprland
 
-- **From a TTY**: run `Hyprland` (installed into `~/.nix-profile/bin`).
-- **From a Display Manager (SDDM/GDM/greetd)**: create `/usr/share/wayland-sessions/hyprland-nix.desktop` pointing `Exec=` to `/home/niwatorichan/.nix-profile/bin/Hyprland`.
+- **From a TTY**: run `start-hyprland` (installed into `~/.nix-profile/bin`).
+- **From a Display Manager (SDDM/GDM/greetd)**: create `/usr/share/wayland-sessions/hyprland-nix.desktop` pointing `Exec=` to `/home/niwatorichan/.nix-profile/bin/start-hyprland`.

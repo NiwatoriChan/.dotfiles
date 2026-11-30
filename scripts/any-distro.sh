@@ -76,13 +76,13 @@ if [ -x "$GPU_SETUP" ]; then
 fi
 
 # 5. Register Hyprland Wayland session for display managers (SDDM, GDM, etc.)
-if [ -d /usr/share/wayland-sessions ] && [ ! -f /usr/share/wayland-sessions/hyprland-nix.desktop ]; then
+if [ -d /usr/share/wayland-sessions ]; then
   echo "==> Registering Hyprland Nix session in /usr/share/wayland-sessions/hyprland-nix.desktop..."
   sudo tee /usr/share/wayland-sessions/hyprland-nix.desktop >/dev/null << EOF
 [Desktop Entry]
 Name=Hyprland (Nix)
 Comment=An intelligent dynamic tiling Wayland compositor
-Exec=$HOME/.nix-profile/bin/Hyprland
+Exec=$HOME/.nix-profile/bin/start-hyprland
 Type=Application
 DesktopNames=Hyprland
 EOF
@@ -91,4 +91,4 @@ fi
 echo ""
 echo "Done! You can now:"
 echo "  - Select 'Hyprland (Nix)' from your display manager, or"
-echo "  - Start Hyprland from a TTY by running: Hyprland"
+echo "  - Start Hyprland from a TTY by running: start-hyprland"
