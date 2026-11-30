@@ -63,9 +63,9 @@ FLAKE_TARGET="${DOTFILES_DIR}#niwatorichan@${system}"
 echo "==> Applying Home Manager configuration ($FLAKE_TARGET)..."
 
 if command -v home-manager >/dev/null 2>&1; then
-  home-manager switch --flake "$FLAKE_TARGET" --accept-flake-config
+  NIX_CONFIG="accept-flake-config = true" home-manager switch --flake "$FLAKE_TARGET"
 else
-  nix run home-manager/master -- switch --flake "$FLAKE_TARGET" --accept-flake-config
+  NIX_CONFIG="accept-flake-config = true" nix run home-manager/master -- switch --flake "$FLAKE_TARGET"
 fi
 
 # 4. Run non-NixOS GPU driver setup if available
