@@ -18,6 +18,7 @@
 
   # Bootloader kernel package choice
   boot.kernelPackages = lib.mkForce pkgs.cachyosKernels.linuxPackages-cachyos-latest;
+  boot.kernelModules = [ "ntsync" ];
 
   # Hostname
   networking.hostName = "PwPoulet";
