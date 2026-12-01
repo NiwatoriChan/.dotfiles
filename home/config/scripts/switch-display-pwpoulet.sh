@@ -139,6 +139,14 @@ interactive_menu() {
     local opt_2k="󰍹  2K 144Hz (2560x1440 @ 144Hz)$tag_2k"
     local opt_1080="󰍹  1080p 60Hz (1920x1080 @ 60Hz)$tag_1080"
 
+    # Wait for any existing fuzzel instance (e.g. the launcher that invoked this
+    # script) to finish closing so the dmenu instance doesn't collide with it.
+    local waited=0
+    while pgrep -x fuzzel >/dev/null 2>&1 && [ "$waited" -lt 20 ]; do
+        sleep 0.05
+        waited=$((waited + 1))
+    done
+
     local choice
     choice=$(printf "%s\n%s\n" "$opt_2k" "$opt_1080" | (fuzzel --dmenu --prompt " Display Mode: " --lines 2 --width 38 2>/dev/null || true))
 
