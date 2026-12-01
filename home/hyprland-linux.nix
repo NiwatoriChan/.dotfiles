@@ -135,6 +135,7 @@ in
   # --- Session variables & theming ---
   home.sessionVariables = {
     FILEMANAGER = "thunar";
+    QT_QPA_PLATFORM = "wayland;xcb";
   };
 
   qt = {

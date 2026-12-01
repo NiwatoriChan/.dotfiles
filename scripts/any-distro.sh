@@ -89,7 +89,7 @@ if [ -d /usr/share/wayland-sessions ]; then
 [Desktop Entry]
 Name=Hyprland (Nix)
 Comment=An intelligent dynamic tiling Wayland compositor
-Exec=env PATH=$HOME/.nix-profile/bin:/nix/var/nix/profiles/default/bin:/usr/local/bin:/usr/bin:/bin $HOME/.nix-profile/bin/start-hyprland
+Exec=env QT_QPA_PLATFORM=wayland PATH=$HOME/.nix-profile/bin:/nix/var/nix/profiles/default/bin:/usr/local/bin:/usr/bin:/bin $HOME/.nix-profile/bin/start-hyprland
 Type=Application
 DesktopNames=Hyprland
 EOF
