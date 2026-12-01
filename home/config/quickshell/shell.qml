@@ -13,6 +13,7 @@ ShellRoot {
     readonly property var audio: QsServices.Audio
     readonly property var brightness: QsServices.Brightness
     readonly property var pywal: QsServices.Pywal
+    readonly property var gamingMode: QsServices.GamingMode
 
     component LazyOverlay: Scope {
         id: overlay

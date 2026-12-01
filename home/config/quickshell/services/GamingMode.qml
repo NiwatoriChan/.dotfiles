@@ -10,19 +10,23 @@ Singleton {
     
     property bool enabled: false
     property bool manualToggle: false
+    property bool awaitingDeactivate: false
     property bool dndEnabled: false
     property real previousBrightness: 0.5
     property bool didSetBrightness: false
     
     // Performance settings
     readonly property string performanceGovernor: "performance"
-    readonly property string balancedGovernor: "schedutil"
+    property string balancedGovernor: "schedutil"
     
     onEnabledChanged: {
         QsServices.Logger.info("GamingMode", `Gaming mode ${enabled ? "ENABLED" : "DISABLED"}`)
         
         if (enabled) {
-            // If toggled manually from UI, keep gamemoded active via simulated game
+            awaitingDeactivate = false
+            deactivateGuardTimer.stop()
+
+            // If toggled manually from UI, keep gamemoded active indefinitely until toggled off
             if (manualToggle && !gamemodeSimProc.running) {
                 gamemodeSimProc.running = true
             }
@@ -33,6 +37,10 @@ Singleton {
             
             // Enable performance mode
             setCpuGovernor(performanceGovernor)
+            Quickshell.execDetached([
+                "hyprctl", "eval",
+                "hl.config({ decoration = { blur = { enabled = false, passes = 0, new_optimizations = false } } }); hl.exec_scheduled_prop_refresh_immediately()"
+            ])
             
             // Enable DND
             notifs.dnd = true
@@ -51,6 +59,7 @@ Singleton {
 
             // Restore balanced mode
             setCpuGovernor(balancedGovernor)
+            Quickshell.execDetached(["hyprctl", "reload", "config-only"])
             
             // Restore DND only if user hasn't manually changed it
             if (notifs.dnd === true)
@@ -63,8 +72,18 @@ Singleton {
     }
     
     function toggle() {
-        manualToggle = !enabled
-        enabled = !enabled
+        const nextEnabled = !enabled
+        if (nextEnabled) {
+            awaitingDeactivate = false
+            deactivateGuardTimer.stop()
+            manualToggle = true
+        } else {
+            // Prevent statusTimer from re-enabling while gamemoded reaps the exited process
+            awaitingDeactivate = true
+            deactivateGuardTimer.restart()
+            manualToggle = false
+        }
+        enabled = nextEnabled
     }
     
     readonly property var validGovernors: ["performance", "schedutil", "powersave", "ondemand", "conservative", "userspace"]
@@ -102,11 +121,21 @@ Singleton {
         }
     }
 
-    // Process to hold Feral GameMode active when toggled manually
+    // Process to hold Feral GameMode active indefinitely when toggled manually
     Process {
         id: gamemodeSimProc
-        command: ["gamemode-simulate-game"]
+        command: ["gamemoderun", "sleep", "infinity"]
         running: false
+    }
+
+    // Safety timeout to clear awaitingDeactivate if an external game is actually still running
+    Timer {
+        id: deactivateGuardTimer
+        interval: 10000
+        repeat: false
+        onTriggered: {
+            root.awaitingDeactivate = false
+        }
     }
 
     // Poll gamemoded status so external game launches (e.g. Steam gamemoderun) reflect in the UI
@@ -131,34 +160,44 @@ Singleton {
             onStreamFinished: {
                 const out = text.trim().toLowerCase()
                 const isActive = out.includes("is active")
-                if (isActive && !root.enabled) {
+                if (!isActive) {
+                    if (root.awaitingDeactivate) {
+                        root.awaitingDeactivate = false
+                        deactivateGuardTimer.stop()
+                    }
+                    if (root.enabled && !root.manualToggle) {
+                        root.enabled = false
+                    }
+                } else if (!root.enabled && !root.awaitingDeactivate) {
                     root.manualToggle = false
                     root.enabled = true
-                } else if (!isActive && root.enabled && !root.manualToggle) {
-                    root.enabled = false
                 }
             }
         }
     }
     
-    // Check current CPU governor on startup
+    // Detect supported balanced governor and sync initial gamemoded state on startup
     Component.onCompleted: {
-        checkGovernorProc.running = true
+        detectGovernorsProc.running = true
+        gamemodeStatusProc.running = true
     }
     
     Process {
-        id: checkGovernorProc
-        command: ["cat", "/sys/devices/system/cpu/cpu0/cpufreq/scaling_governor"]
+        id: detectGovernorsProc
+        command: ["cat", "/sys/devices/system/cpu/cpu0/cpufreq/scaling_available_governors"]
         running: false
         
         stdout: StdioCollector {
             onStreamFinished: {
-                const currentGovernor = text.trim()
-                QsServices.Logger.debug("GamingMode", `Current CPU governor: ${currentGovernor}`)
-                // Auto-detect if gaming mode was already enabled
-                if (currentGovernor === performanceGovernor) {
-                    enabled = true
+                const available = text.trim().split(/\s+/)
+                if (available.includes("schedutil")) {
+                    root.balancedGovernor = "schedutil"
+                } else if (available.includes("powersave")) {
+                    root.balancedGovernor = "powersave"
+                } else if (available.includes("ondemand")) {
+                    root.balancedGovernor = "ondemand"
                 }
+                QsServices.Logger.debug("GamingMode", `Selected balanced governor: ${root.balancedGovernor}`)
             }
         }
     }

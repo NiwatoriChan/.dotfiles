@@ -25,25 +25,42 @@
   };
 
   # Feral Interactive GameMode daemon & wrapper
-  programs.gamemode = {
-    enable = true;
-    enableRenice = true;
-    settings = {
-      general = {
-        softrealtime = "auto";
-        renice = 10;
-      };
-      gpu = {
-        apply_gpu_optimisations = "accept-responsibility";
-        gpu_device = 0;
-        amd_performance_level = "high";
-      };
-      custom = {
-        start = "${pkgs.libnotify}/bin/notify-send 'GameMode' 'GameMode activated' -i input-gaming";
-        end = "${pkgs.libnotify}/bin/notify-send 'GameMode' 'GameMode deactivated' -i input-gaming";
+  programs.gamemode =
+    let
+      gamemodeStart = pkgs.writeShellScript "gamemode-start" ''
+        ${pkgs.libnotify}/bin/notify-send 'GameMode' 'GameMode activated' -i input-gaming
+        if [ -x /run/current-system/sw/bin/hyprctl ]; then
+          XDG_RUNTIME_DIR="''${XDG_RUNTIME_DIR:-/run/user/$(id -u)}" \
+            /run/current-system/sw/bin/hyprctl --instance 0 eval 'hl.config({ decoration = { blur = { enabled = false, passes = 0, new_optimizations = false } } }); hl.exec_scheduled_prop_refresh_immediately()' >/dev/null 2>&1 || true
+        fi
+      '';
+      gamemodeEnd = pkgs.writeShellScript "gamemode-end" ''
+        ${pkgs.libnotify}/bin/notify-send 'GameMode' 'GameMode deactivated' -i input-gaming
+        if [ -x /run/current-system/sw/bin/hyprctl ]; then
+          XDG_RUNTIME_DIR="''${XDG_RUNTIME_DIR:-/run/user/$(id -u)}" \
+            /run/current-system/sw/bin/hyprctl --instance 0 reload config-only >/dev/null 2>&1 || true
+        fi
+      '';
+    in
+    {
+      enable = true;
+      enableRenice = true;
+      settings = {
+        general = {
+          softrealtime = "auto";
+          renice = 10;
+        };
+        gpu = {
+          apply_gpu_optimisations = "accept-responsibility";
+          gpu_device = 0;
+          amd_performance_level = "high";
+        };
+        custom = {
+          start = "${gamemodeStart}";
+          end = "${gamemodeEnd}";
+        };
       };
     };
-  };
 
   services.input-remapper = {
     enable = true;

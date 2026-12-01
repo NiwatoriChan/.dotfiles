@@ -205,28 +205,16 @@ hl.config({
             color        = 0xee1a1a1a,
         },
 
-        -- Frosted glass blur (0.57 variant + proportional; old config kept in comments below)
+        -- Frosted glass blur matching MangoWM settings (size 6, passes 2, default kawase)
         blur = {
             enabled        = true,
             size           = 6,
             passes         = 2,
-            variant        = "heat_shimmer",
-            proportional   = true,
             vibrancy       = 0.1696,
             popups         = false,
             ignore_opacity = true,
             xray           = false, -- Allows blur to render over other windows underneath
         },
-        -- Old blur config (pre-0.57):
-        -- blur = {
-        --     enabled        = true,
-        --     size           = 6,
-        --     passes         = 2,
-        --     vibrancy       = 0.1696,
-        --     popups         = false,
-        --     ignore_opacity = true,
-        --     xray           = false,
-        -- },
 
         -- Compiz-style window wobble (0.57)
         wobble = {
@@ -596,20 +584,6 @@ hl.window_rule({
 hl.window_rule({
     name = "antigravity-blur",
     match = { class = "antigravity" },
-    no_blur = false,
-    opacity = "0.90 0.80",
-})
-
-hl.window_rule({
-    name = "discord-blur",
-    match = { class = "^([Dd]iscord|vesktop|WebCord)$" },
-    no_blur = false,
-    opacity = "0.90 0.80",
-})
-
-hl.window_rule({
-    name = "ferdium-blur",
-    match = { class = "^([Ff]erdium)$" },
     no_blur = false,
     opacity = "0.90 0.80",
 })
