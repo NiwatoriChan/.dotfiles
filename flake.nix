@@ -243,6 +243,8 @@
         # --- Jeff — Headless ---
         Jeff = mkHost {
           name = "Jeff";
+          nixpkgs' = nixpkgs-26_11;
+          hm = home-manager-26_11;
           hostDir = ./hosts/jeff;
           homeFile = ./home/jeff.nix;
           extraModules = [ sharedKernelAndCache ];
