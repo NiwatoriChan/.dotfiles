@@ -22,10 +22,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Home-Manager has not branched `release-26.11` yet (`master` currently targets 26.11).
-    # Switch this to `github:nix-community/home-manager/release-26.11` once branched.
     home-manager-26_11 = {
-      url = "github:nix-community/home-manager/master";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs-26_11";
     };
 
