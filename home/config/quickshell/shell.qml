@@ -104,6 +104,11 @@ ShellRoot {
     }
 
     LazyOverlay {
+        id: settingsOverlay
+        source: "modules/settings/SettingsWindow.qml"
+    }
+
+    LazyOverlay {
         id: dashboardOverlay
         source: "modules/dashboard/DashboardWindow.qml"
     }
@@ -282,6 +287,29 @@ ShellRoot {
         target: "actionhost"
         function close(): void {
             if (actionHostOverlay.item) actionHostOverlay.item.close()
+        }
+    }
+
+    IpcHandler {
+        target: "settings"
+
+        function toggle(): void {
+            const w = settingsOverlay.ensureLoaded()
+            if (w) w.toggleSettings()
+        }
+
+        function open(): void {
+            const w = settingsOverlay.ensureLoaded()
+            if (w) w.openSettings()
+        }
+
+        function openSection(sectionId: string): void {
+            const w = settingsOverlay.ensureLoaded()
+            if (w) w.openSection(sectionId)
+        }
+
+        function close(): void {
+            if (settingsOverlay.item) settingsOverlay.item.closeSettings()
         }
     }
 

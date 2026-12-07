@@ -16,6 +16,17 @@
       };
     };
 
+    # Force GParted to run as administrator/root and prompt for password
+    gparted = {
+      name = "GParted";
+      exec = "/home/niwatorichan/.local/bin/gparted-admin";
+      icon = "gparted";
+      comment = "Create, reorganize, and delete partitions";
+      terminal = false;
+      type = "Application";
+      categories = [ "GNOME" "System" "Filesystem" ];
+    };
+
     # Fuzzel application launcher desktop entry (needed for KWin/KDE global shortcuts)
     fuzzel = {
       name = "Fuzzel";

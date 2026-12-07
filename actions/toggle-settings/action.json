@@ -1,0 +1,14 @@
+{
+  "id": "toggle-settings",
+  "name": "Configuration Panel",
+  "description": "Open the fullscreen Quickshell configuration and NixOS settings panel",
+  "icon": "󰒓",
+  "keywords": ["settings", "config", "configuration", "panel", "nixos", "displays", "audio", "network", "bluetooth", "appearance"],
+  "visible": true,
+  "closeLauncher": true,
+  "order": 22,
+  "ipc": {
+    "target": "settings",
+    "function": "toggle"
+  }
+}

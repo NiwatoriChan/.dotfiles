@@ -204,6 +204,8 @@ in
 
     ".local/bin/gnome-disks-admin".source =
       config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/home/config/scripts/gnome-disks-admin.sh";
+    ".local/bin/gparted-admin".source =
+      config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/home/config/scripts/gparted-admin.sh";
     ".local/bin/wallpaper-picker".source =
       config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/home/config/scripts/wallpaper-picker.sh";
     ".local/bin/thunar-open-terminal".source =

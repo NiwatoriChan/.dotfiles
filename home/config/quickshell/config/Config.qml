@@ -124,6 +124,53 @@ Singleton {
         }
     }
 
+    function setValue(section: string, key: string, value): void {
+        const patch = {}
+        patch[key] = value
+        updateSection(section, patch)
+    }
+
+    function updateSection(section: string, patch): void {
+        const next = JSON.parse(JSON.stringify(root.data ?? {}))
+        if (!next[section] || typeof next[section] !== "object") {
+            next[section] = {}
+        }
+        const keys = Object.keys(patch)
+        for (let i = 0; i < keys.length; i++) {
+            next[section][keys[i]] = patch[keys[i]]
+        }
+        root.data = next
+        saveTimer.restart()
+    }
+
+    Timer {
+        id: saveTimer
+        interval: 300
+        repeat: false
+        onTriggered: {
+            const targetPath = file.path
+            const parts = targetPath.split("/")
+            const dir = parts.slice(0, -1).join("/")
+            const tmpPath = `${targetPath}.tmp`
+            const json = JSON.stringify(root.data, null, 2) + "\n"
+            writeProc.exec(["sh", "-c",
+                "mkdir -p \"$1\" && printf '%s' \"$2\" > \"$3\" && mv \"$3\" \"$4\"",
+                "sh", dir, json, tmpPath, targetPath
+            ])
+        }
+    }
+
+    Process {
+        id: writeProc
+        onExited: code => {
+            if (code !== 0) {
+                QsServices.Logger.error("Config", `Failed to save shell.json (exit ${code})`)
+            } else {
+                QsServices.Logger.debug("Config", "shell.json saved")
+            }
+        }
+    }
+
     // Backwards-compatible aliases used across the repo
     readonly property var controlCenter: ({
         width: 700,

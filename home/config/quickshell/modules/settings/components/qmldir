@@ -1,0 +1,6 @@
+SettingsCard 1.0 SettingsCard.qml
+SettingsRow 1.0 SettingsRow.qml
+SettingsSwitch 1.0 SettingsSwitch.qml
+SettingsSlider 1.0 SettingsSlider.qml
+SettingsSegmented 1.0 SettingsSegmented.qml
+SettingsButton 1.0 SettingsButton.qml

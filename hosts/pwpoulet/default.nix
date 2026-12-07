@@ -25,6 +25,8 @@
 
   environment.systemPackages = with pkgs; [
     blender
+    gparted
+    kdePackages.partitionmanager
   ];
 
   # Sunshine game streaming: target main desktop screen (DP-1)

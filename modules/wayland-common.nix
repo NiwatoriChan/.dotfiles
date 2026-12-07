@@ -152,6 +152,7 @@
     home.file.".config/waybar/scripts/wlsunset.sh".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.dotfiles/home/config/waybar/scripts/wlsunset.sh";
     home.file.".config/waybar/scripts/power-menu.sh".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.dotfiles/home/config/waybar/scripts/power-menu.sh";
     home.file.".local/bin/gnome-disks-admin".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.dotfiles/home/config/scripts/gnome-disks-admin.sh";
+    home.file.".local/bin/gparted-admin".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.dotfiles/home/config/scripts/gparted-admin.sh";
     home.file.".local/bin/wallpaper-picker".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.dotfiles/home/config/scripts/wallpaper-picker.sh";
     home.file.".local/bin/thunar-open-terminal".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.dotfiles/home/config/scripts/thunar-open-terminal.sh";
     home.file.".local/bin/exo-open".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.dotfiles/home/config/scripts/exo-open.sh";

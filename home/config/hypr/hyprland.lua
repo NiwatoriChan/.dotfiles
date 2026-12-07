@@ -353,6 +353,7 @@ hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("quickshell ipc call wallpaper toggle"))
 hl.bind(mainMod .. " + C", hl.dsp.exec_cmd("quickshell ipc call controlcenter toggle"))
 hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("quickshell ipc call dashboard toggle"))
+hl.bind(mainMod .. " + comma", hl.dsp.exec_cmd("quickshell ipc call settings toggle"))
 
 -- Scrolling Layout (0.56)
 hl.bind(mainMod .. " + " .. secondaryMod .. " + C", hl.dsp.exec_cmd("hyprctl dispatch layoutmsg fit_into_view"))

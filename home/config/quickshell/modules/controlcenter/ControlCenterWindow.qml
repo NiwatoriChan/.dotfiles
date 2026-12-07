@@ -305,7 +305,7 @@ PanelWindow {
                             hoverEnabled: true
                             onClicked: {
                                 root.closeMenu()
-                                Quickshell.execDetached(["nm-connection-editor"])
+                                Quickshell.execDetached(["quickshell", "ipc", "call", "settings", "open"])
                             }
                         }
                     }

@@ -33,6 +33,8 @@
 
   environment.systemPackages = with pkgs; [
     blender
+    gparted
+    kdePackages.partitionmanager
   ];
 
   # Overlay: remove password view toggle icon from SDDM Astronaut theme (PotatoMonster only)
