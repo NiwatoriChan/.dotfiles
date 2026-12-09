@@ -26,12 +26,19 @@ PanelWindow {
 
     property bool shouldShow: false
 
-    screen: Quickshell.screens[0]
+    screen: {
+        const mon = QsServices.Hypr.focusedMonitor
+        if (mon && mon.name) {
+            const found = Quickshell.screens.find(s => s.name === mon.name)
+            if (found) return found
+        }
+        return Quickshell.screens[0] ?? null
+    }
     anchors { top: true; right: true }
     margins { right: 12; top: 12 }
     
     implicitWidth: 420
-    implicitHeight: Math.min(800, screen.height - 40)
+    implicitHeight: screen ? Math.min(800, screen.height - 40) : 800
     color: "transparent"
     visible: shouldShow || panelContent.opacity > 0
 

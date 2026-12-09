@@ -15,6 +15,8 @@ Singleton {
     readonly property int percentage: Math.round(brightness * 100)
     
     property string _backlightDevice: ""
+    property bool _useDdc: false
+    property int _pendingDdcPercent: -1
     readonly property string backlightPath: _backlightDevice !== "" ? `/sys/class/backlight/${_backlightDevice}/brightness` : ""
     readonly property string maxBrightnessPath: _backlightDevice !== "" ? `/sys/class/backlight/${_backlightDevice}/max_brightness` : ""
     
@@ -34,6 +36,19 @@ Singleton {
         }
     }
 
+    Timer {
+        id: ddcSetTimer
+        interval: 80
+        running: false
+        repeat: false
+        onTriggered: {
+            if (root._pendingDdcPercent >= 0) {
+                Quickshell.execDetached(["ddcutil", "--model", "LG QHD", "setvcp", "10", String(root._pendingDdcPercent)])
+                root._pendingDdcPercent = -1
+            }
+        }
+    }
+
     Component.onCompleted: {
         detectBacklightDevice()
     }
@@ -49,7 +64,15 @@ Singleton {
     }
 
     function readBrightness() {
-        if (backlightPath === "" || _isUserSetting) return
+        if (_isUserSetting) return
+        if (_useDdc) {
+            if (!brightnessProcess.running) {
+                brightnessProcess.command = ["ddcutil", "--model", "LG QHD", "getvcp", "10", "--brief"]
+                brightnessProcess.running = true
+            }
+            return
+        }
+        if (backlightPath === "") return
         if (!brightnessProcess.running) {
             brightnessProcess.command = ["cat", backlightPath]
             brightnessProcess.running = true
@@ -67,7 +90,12 @@ Singleton {
         }
 
         const percent = Math.round(newValue * 100)
-        Quickshell.execDetached(["brightnessctl", "set", `${percent}%`])
+        if (_useDdc) {
+            _pendingDdcPercent = percent
+            ddcSetTimer.restart()
+        } else {
+            Quickshell.execDetached(["brightnessctl", "set", `${percent}%`])
+        }
     }
     
     function increaseBrightness() {
@@ -89,11 +117,16 @@ Singleton {
                 const dev = text.trim()
                 if (dev.length > 0) {
                     root._backlightDevice = dev
+                    root._useDdc = false
+                    updateTimer.interval = 200
+                    root.readMaxBrightness()
                 } else {
                     root._backlightDevice = ""
+                    root._useDdc = true
+                    root.maxValue = 100
+                    updateTimer.interval = 5000
                 }
 
-                root.readMaxBrightness()
                 root.readBrightness()
                 updateTimer.start()
             }
@@ -123,7 +156,22 @@ Singleton {
         stdout: SplitParser {
             onRead: data => {
                 if (root._isUserSetting) return
-                const value = parseInt(data.trim())
+                const line = data.trim()
+                if (root._useDdc) {
+                    const parts = line.split(/\s+/)
+                    // Format: VCP 10 C <current> <max>
+                    if (parts.length >= 5 && parts[0] === "VCP") {
+                        const value = parseInt(parts[3])
+                        const max = parseInt(parts[4])
+                        if (!isNaN(max) && max > 0) maxValue = max
+                        if (!isNaN(value) && maxValue > 0) {
+                            currentValue = value
+                            brightness = Math.max(0.01, Math.min(1.0, value / maxValue))
+                        }
+                    }
+                    return
+                }
+                const value = parseInt(line)
                 if (!isNaN(value)) {
                     currentValue = value
                     if (maxValue > 0) {
