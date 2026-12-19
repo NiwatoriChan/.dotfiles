@@ -40,8 +40,8 @@
     enable = true;
     openFirewall = true;
     settings = {
-      PasswordAuthentication = true;
-      KbdInteractiveAuthentication = true;
+      PasswordAuthentication = false;
+      KbdInteractiveAuthentication = false;
       PermitRootLogin = "no";
       AllowUsers = [ "niwatorichan" ];
       MaxAuthTries = 3;

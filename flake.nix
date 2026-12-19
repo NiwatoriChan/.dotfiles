@@ -13,18 +13,12 @@
   };
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
-    nixpkgs-26_11.url = "github:NixOS/nixpkgs/nixos-26.11";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    home-manager-26_11 = {
       url = "github:nix-community/home-manager/release-26.11";
-      inputs.nixpkgs.follows = "nixpkgs-26_11";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     home-manager-unstable = {
@@ -63,10 +57,8 @@
     {
       self,
       nixpkgs,
-      nixpkgs-26_11,
       nixpkgs-unstable,
       home-manager,
-      home-manager-26_11,
       home-manager-unstable,
       ...
     }@inputs:
@@ -167,8 +159,8 @@
       mkHome =
         {
           system ? "x86_64-linux",
-          nixpkgs' ? nixpkgs-26_11,
-          hm ? home-manager-26_11,
+          nixpkgs' ? nixpkgs,
+          hm ? home-manager,
           modules,
           username ? null,
           homeDirectory ? null,
@@ -207,21 +199,8 @@
         # --- PotatoMonster — MangoWM Desktop ---
         PotatoMonster = mkHost {
           name = "PotatoMonster";
-          nixpkgs' = nixpkgs-26_11;
-          hm = home-manager-26_11;
           hostDir = ./hosts/potatomonster;
           homeFile = ./home/potatomonster.nix;
-          extraModules = [
-            sharedKernelAndCache
-            inputs.mangowm.nixosModules.mango
-          ];
-        };
-
-        # --- PetitOeuf — Laptop Configuration ---
-        PetitOeuf = mkHost {
-          name = "PetitOeuf";
-          hostDir = ./hosts/petitoeuf;
-          homeFile = ./home/petitoeuf.nix;
           extraModules = [
             sharedKernelAndCache
             inputs.mangowm.nixosModules.mango
@@ -231,8 +210,6 @@
         # --- PwPoulet — KDE Plasma 6 Desktop ---
         PwPoulet = mkHost {
           name = "PwPoulet";
-          nixpkgs' = nixpkgs-26_11;
-          hm = home-manager-26_11;
           hostDir = ./hosts/pwpoulet;
           homeFile = ./home/pwpoulet.nix;
           extraModules = [ sharedKernelAndCache ];
@@ -241,8 +218,6 @@
         # --- Jeff — Headless ---
         Jeff = mkHost {
           name = "Jeff";
-          nixpkgs' = nixpkgs-26_11;
-          hm = home-manager-26_11;
           hostDir = ./hosts/jeff;
           homeFile = ./home/jeff.nix;
           extraModules = [ sharedKernelAndCache ];

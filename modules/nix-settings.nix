@@ -13,7 +13,8 @@
     connect-timeout = 5;
     fallback = true;
     builders-use-substitutes = true;
-    auto-optimise-store = true;
+    # Scheduled optimisation below (nix.optimise.automatic) avoids hardlinking overhead on every build.
+    auto-optimise-store = false;
 
     # Use extra-* so the default cache.nixos.org entry is always queried first.
     # Module-specific caches (noctalia, jovian) are declared in their own modules.
