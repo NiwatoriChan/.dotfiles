@@ -6,13 +6,15 @@ QML-only desktop shell for Hyprland/Wayland using QuickShell v0.2+ / Qt 6.10.
 
 ```
 shell.qml → BarWrapper.qml (panel per monitor) → Bar.qml
-          → ControlCenterWindow.qml
-          → LauncherWindow.qml
-          → SidebarWindow.qml
-          → DashboardWindow.qml
-          → NotificationPopups.qml
           → OSD (VolumeOSD + BrightnessOSD)
-          → BatteryMonitor.qml
+          → NotificationPopups.qml
+          → LazyOverlay: LauncherWindow.qml (keepAlive)
+          → LazyOverlay: WallpaperWindow.qml
+          → LazyOverlay: ControlCenterWindow.qml
+          → LazyOverlay: SettingsWindow.qml
+          → LazyOverlay: DashboardWindow.qml
+          → LazyOverlay: SwitcherWindow.qml
+          → LazyOverlay: ActionHost.qml
 ```
 
 ## Module imports

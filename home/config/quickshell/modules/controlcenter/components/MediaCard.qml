@@ -3,6 +3,7 @@ import QtQuick.Layouts 6.10
 import QtQuick.Controls 6.10
 import Quickshell
 import "../../../components/effects"
+import "../../../services" as QsServices
 
 Item {
     id: root
@@ -28,7 +29,7 @@ Item {
         id: bg
         anchors.fill: parent
         radius: 28
-        color: pywal ? pywal.surfaceContainerHigh : "#1a1a1a"
+        color: (pywal ?? QsServices.Pywal).surfaceContainerHigh
         clip: true
 
         RowLayout {

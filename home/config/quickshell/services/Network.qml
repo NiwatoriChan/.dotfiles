@@ -346,11 +346,15 @@ Singleton {
 
     Process {
         id: createAndStartSharingProc
-        command: ["sh", "-c", "nmcli connection add type ethernet con-name 'Ethernet Sharing' ifname '*' ipv4.method shared ipv6.method ignore autoconnect no && nmcli connection up 'Ethernet Sharing'"]
+        command: ["nmcli", "connection", "add", "type", "ethernet", "con-name", "Ethernet Sharing", "ifname", "*", "ipv4.method", "shared", "ipv6.method", "ignore", "autoconnect", "no"]
         onExited: (code, status) => {
-            QsServices.Logger.info("Network", `Create & start Ethernet sharing exited code=${code}`)
-            root.refreshDevices();
-            root.refreshSavedNetworks();
+            QsServices.Logger.info("Network", `Create Ethernet sharing exited code=${code}`)
+            if (code === 0) {
+                startSharingProc.running = true;
+            } else {
+                root.refreshDevices();
+                root.refreshSavedNetworks();
+            }
         }
     }
 

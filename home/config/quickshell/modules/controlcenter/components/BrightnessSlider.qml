@@ -2,6 +2,7 @@ import QtQuick 6.10
 import QtQuick.Layouts 6.10
 import QtQuick.Controls 6.10
 import "../../../components/effects"
+import "../../../services" as QsServices
 
 Item {
     id: root
@@ -11,9 +12,9 @@ Item {
 
     readonly property int currentBrightness: brightness ? Math.round((brightness.percentage ?? 0)) : 0
 
-    readonly property color cSurface: pywal ? pywal.surfaceContainer : "#1a1a1a"
-    readonly property color cOnSurface: pywal ? pywal.foreground : "#dddddd"
-    readonly property color cPrimary: pywal ? pywal.warning : "#cc9966"
+    readonly property color cSurface: (pywal ?? QsServices.Pywal).surfaceContainer
+    readonly property color cOnSurface: (pywal ?? QsServices.Pywal).foreground
+    readonly property color cPrimary: (pywal ?? QsServices.Pywal).warning
 
     Layout.fillWidth: true
     Layout.preferredHeight: 64

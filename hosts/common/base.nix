@@ -1,5 +1,5 @@
 # Base system configuration — shared across all hosts (desktop and headless server)
-{ pkgs, pkgs-unstable, lib, options, ... }:
+{ pkgs, pkgs-unstable, inputs, lib, options, ... }:
 
 {
   imports = [
@@ -126,10 +126,10 @@
     btop
     net-tools
 
-    # Antigravity 2.0 (Desktop app) & CLI
-    pkgs-unstable.antigravity-hub
-    pkgs-unstable.antigravity-ide
-    pkgs-unstable.antigravity-cli
+    # Antigravity 2.0 (Desktop app), IDE & CLI (via jacopone/antigravity-nix)
+    inputs.antigravity-nix.packages.${pkgs.stdenv.hostPlatform.system}.google-antigravity
+    inputs.antigravity-nix.packages.${pkgs.stdenv.hostPlatform.system}.google-antigravity-ide
+    inputs.antigravity-nix.packages.${pkgs.stdenv.hostPlatform.system}.google-antigravity-cli
   ];
 
   # Allow unfree packages

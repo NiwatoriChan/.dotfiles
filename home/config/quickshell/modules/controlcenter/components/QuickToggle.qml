@@ -2,6 +2,7 @@ import QtQuick 6.10
 import QtQuick.Layouts 6.10
 import QtQuick.Controls 6.10
 import "../../../components/effects"
+import "../../../services" as QsServices
 
 Item {
     id: root
@@ -10,8 +11,8 @@ Item {
     property string label: ""
     property string subLabel: ""
     property bool active: false
-    property color activeColor: "#a6e3a1"
-    property color textColor: "#e6e6e6"
+    property color activeColor: QsServices.Pywal.success
+    property color textColor: QsServices.Pywal.foreground
     signal clicked()
 
     Layout.fillWidth: true

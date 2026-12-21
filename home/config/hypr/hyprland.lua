@@ -587,7 +587,7 @@ hl.window_rule({
 
 hl.window_rule({
     name = "antigravity-blur",
-    match = { class = "antigravity" },
+    match = { class = "^([Aa]ntigravity(-app|-ide| IDE)?)$" },
     no_blur = false,
     opacity = "0.90 0.80",
 })

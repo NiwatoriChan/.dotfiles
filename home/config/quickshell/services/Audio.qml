@@ -152,11 +152,16 @@ Singleton {
             return;
         }
         queryPending = false;
-        let cmd = "";
-        for (let i = 0; i < ids.length; i++) {
-            cmd += "echo STREAM_ID:" + ids[i] + " ; wpctl inspect " + ids[i] + " 2>/dev/null ; wpctl get-volume " + ids[i] + " 2>/dev/null ; ";
+        const safeIds = ids.map(id => String(parseInt(id, 10))).filter(s => /^\d+$/.test(s));
+        if (safeIds.length === 0) {
+            updateStreamsList();
+            return;
         }
-        queryAllStreamsProc.command = ["sh", "-c", cmd];
+        queryAllStreamsProc.command = [
+            "sh", "-c",
+            'for id in "$@"; do echo "STREAM_ID:$id"; wpctl inspect "$id" 2>/dev/null; wpctl get-volume "$id" 2>/dev/null; done',
+            "sh", ...safeIds
+        ];
         queryAllStreamsProc.running = true;
     }
 
@@ -211,9 +216,9 @@ Singleton {
             getSource.running = true
     }
 
-    // Fast volume polling timer for external keypresses / changes
+    // Volume polling timer for external keypresses / changes
     Timer {
-        interval: 200
+        interval: 1000
         running: true
         repeat: true
         onTriggered: pollVolume()

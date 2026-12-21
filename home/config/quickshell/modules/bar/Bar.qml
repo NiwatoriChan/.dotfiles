@@ -48,7 +48,7 @@ Item {
     readonly property var config: QsConfig.Config
     readonly property color barBackground: Qt.rgba(18 / 255, 18 / 255, 18 / 255, 0.65)
     readonly property color barBorder: Qt.rgba(1, 1, 1, 0.08)
-    readonly property color defaultText: "#f1f5f9"
+    readonly property color defaultText: QsServices.Pywal.foreground
 
     Rectangle {
         id: barContainer
