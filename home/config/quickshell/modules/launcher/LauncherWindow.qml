@@ -356,7 +356,7 @@ PanelWindow {
                     comment: `Execute '${actionQuery}' in Kitty`,
                     glyph: "󰆍",
                     type: "action",
-                    onTriggered: () => Quickshell.execDetached([...terminalCommand, "sh", "-c", `${actionQuery}; echo; read -n 1 -s -r -p 'Press any key to close...'`])
+                    onTriggered: () => Quickshell.execDetached([...terminalCommand, "sh", "-c", "eval \"$1\"; echo; read -n 1 -s -r -p 'Press any key to close...'", "sh", actionQuery])
                 })
             }
 
@@ -473,7 +473,7 @@ PanelWindow {
                 comment: "Execute in terminal",
                 glyph: "󰆍",
                 type: "action",
-                onTriggered: () => Quickshell.execDetached([...terminalCommand, "sh", "-c", `${rawQ}; echo; read -n 1 -s -r -p 'Press any key to close...'`])
+                onTriggered: () => Quickshell.execDetached([...terminalCommand, "sh", "-c", "eval \"$1\"; echo; read -n 1 -s -r -p 'Press any key to close...'", "sh", rawQ])
             }]
         }
 

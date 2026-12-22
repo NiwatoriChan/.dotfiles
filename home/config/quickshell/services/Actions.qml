@@ -240,9 +240,13 @@ Singleton {
         return action.params.map(p => p.required ? `<${p.name}>` : `[${p.name}]`).join(" ")
     }
 
+    Component {
+        id: laterTimerComponent
+        Timer { repeat: false }
+    }
+
     function later(ms, fn) {
-        const t = Qt.createQmlObject("import QtQuick 6.10; Timer { repeat: false }", root)
-        t.interval = ms
+        const t = laterTimerComponent.createObject(root, { interval: ms })
         t.triggered.connect(() => { fn(); t.destroy() })
         t.start()
     }
