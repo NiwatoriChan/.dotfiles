@@ -224,9 +224,9 @@ Singleton {
         onTriggered: pollVolume()
     }
 
-    // Periodic device & stream structure discovery (every 3 seconds)
+    // Periodic device & stream structure discovery (every 5 seconds)
     Timer {
-        interval: 3000
+        interval: 5000
         running: true
         repeat: true
         onTriggered: refreshStatus()

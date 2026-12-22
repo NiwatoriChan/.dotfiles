@@ -165,12 +165,14 @@ Singleton {
     // Disk usage
     Process {
         id: diskProcess
-        command: ["/bin/sh", "-c", "df -B1 / | tail -1"]
+        command: ["df", "-B1", "/"]
         running: false
         
         stdout: SplitParser {
             onRead: data => {
-                const parts = data.trim().split(/\s+/)
+                const line = data.trim()
+                if (!line || line.startsWith("Filesystem")) return
+                const parts = line.split(/\s+/)
                 if (parts.length >= 3) {
                     diskTotal = parseInt(parts[1])
                     diskUsed = parseInt(parts[2])
@@ -262,14 +264,14 @@ Singleton {
     // Top CPU-consuming processes
     Process {
         id: topProcessesProc
-        command: ["/bin/sh", "-c", "ps aux --sort=-%cpu | head -6 | tail -5 | awk '{print $11\"|\"$3\"|\"$2}'"]
+        command: ["ps", "-eo", "comm,%cpu,pid", "--sort=-%cpu", "--no-headers"]
         running: false
         
-        stdout: SplitParser {
-            onRead: data => {
-                const lines = data.trim().split('\n').filter(l => l.length > 0)
+        stdout: StdioCollector {
+            onStreamFinished: {
+                const lines = text.trim().split('\n').filter(l => l.length > 0).slice(0, 5)
                 topProcesses = lines.map(line => {
-                    const parts = line.split('|')
+                    const parts = line.trim().split(/\s+/)
                     return {
                         name: parts[0] || "Unknown",
                         cpu: parseFloat(parts[1]) || 0,
