@@ -1261,12 +1261,7 @@ PanelWindow {
                             cursorShape: Qt.PointingHandCursor
                             onClicked: {
                                 root.closeLauncher()
-                                Quickshell.execDetached([
-                                    "kitty",
-                                    "--class", "nixos-about",
-                                    "--title", "About This System",
-                                    "sh", "-c", "fastfetch; echo; read -n 1 -s -r -p '  Press any key to close...'"
-                                ])
+                                Quickshell.execDetached(["quickshell", "ipc", "call", "about", "toggle"])
                             }
                         }
 

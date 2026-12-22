@@ -19,6 +19,12 @@ ScrollView {
     property string kernelVersion: "..."
     property string osPrettyName: "NixOS"
     property string uptimeText: "..."
+    property string cpuModel: "..."
+    property string archName: "..."
+    property string totalMem: "..."
+    property string qsVersion: "..."
+    property string hyprVersion: "..."
+    property bool copiedInfo: false
 
     clip: true
     contentWidth: availableWidth
@@ -32,7 +38,7 @@ ScrollView {
 
     Process {
         id: sysInfoProc
-        command: ["sh", "-c", "printf '%s\\n%s\\n%s\\n%s\\n' \"$(hostname)\" \"$(uname -r)\" \"$(grep -m1 '^PRETTY_NAME=' /etc/os-release | cut -d= -f2 | tr -d '\"')\" \"$(uptime -p)\""]
+        command: ["sh", "-c", "printf '%s\\n%s\\n%s\\n%s\\n%s\\n%s\\n%s\\n%s\\n%s\\n' \"$(hostname)\" \"$(uname -r)\" \"$(grep -m1 '^PRETTY_NAME=' /etc/os-release | cut -d= -f2 | tr -d '\"')\" \"$(uptime -p)\" \"$(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2- | sed 's/^ *//')\" \"$(uname -m)\" \"$(free -h | awk '/^Mem:/ {print $2}')\" \"$(quickshell --version 2>/dev/null | head -n1)\" \"$(hyprctl version -j 2>/dev/null | jq -r '.tag // empty' 2>/dev/null)\""]
         stdout: StdioCollector {
             onStreamFinished: {
                 const lines = text.trim().split("\n")
@@ -40,39 +46,100 @@ ScrollView {
                 if (lines.length >= 2 && lines[1]) root.kernelVersion = lines[1]
                 if (lines.length >= 3 && lines[2]) root.osPrettyName = lines[2]
                 if (lines.length >= 4 && lines[3]) root.uptimeText = lines[3]
+                if (lines.length >= 5 && lines[4]) root.cpuModel = lines[4]
+                if (lines.length >= 6 && lines[5]) root.archName = lines[5]
+                if (lines.length >= 7 && lines[6]) root.totalMem = lines[6]
+                if (lines.length >= 8 && lines[7]) root.qsVersion = lines[7]
+                if (lines.length >= 9 && lines[8]) root.hyprVersion = lines[8]
             }
         }
+    }
+
+    Timer {
+        id: copiedResetTimer
+        interval: 2000
+        repeat: false
+        onTriggered: root.copiedInfo = false
+    }
+
+    function copySystemInfo() {
+        const summary = [
+            `OS: ${root.osPrettyName} (${root.archName})`,
+            `Host: ${root.hostName}`,
+            `Kernel: ${root.kernelVersion}`,
+            `CPU: ${root.cpuModel}`,
+            `Memory: ${root.totalMem}`,
+            `Hyprland: ${root.hyprVersion || "N/A"}`,
+            `QuickShell: ${root.qsVersion || "N/A"}`,
+            `Uptime: ${root.uptimeText}`
+        ].join("\n")
+        Quickshell.execDetached(["sh", "-c", "printf '%s\\n' \"$1\" | wl-copy", "sh", summary])
+        root.copiedInfo = true
+        copiedResetTimer.restart()
     }
 
     ColumnLayout {
         width: root.availableWidth
         spacing: 14
 
-        // Host Overview
+        // About Hero Card
         SettingsCard {
-            title: "Host Information"
-            subtitle: `${root.hostName} • ${root.osPrettyName}`
-            icon: "󰌢"
+            title: root.osPrettyName
+            subtitle: `${root.hostName} • ${root.archName}`
+            icon: "󱄅"
             iconColor: pywal.primary
 
             SettingsRow {
-                title: "Hostname"
-                subtitle: root.hostName
-                icon: "󰒋"
+                title: "CPU"
+                subtitle: root.cpuModel
+                icon: "󰍛"
+                iconColor: pywal.primary
+            }
+
+            SettingsRow {
+                title: "Memory"
+                subtitle: root.totalMem
+                icon: "󰘚"
+                iconColor: pywal.secondary
             }
 
             SettingsRow {
                 title: "Kernel"
                 subtitle: root.kernelVersion
                 icon: "󰌽"
-                iconColor: pywal.secondary
+                iconColor: pywal.tertiary
+            }
+
+            SettingsRow {
+                title: "Compositor"
+                subtitle: root.hyprVersion ? `Hyprland ${root.hyprVersion}` : "Hyprland"
+                icon: "󰖯"
+                iconColor: pywal.info
+            }
+
+            SettingsRow {
+                title: "Shell"
+                subtitle: root.qsVersion || "QuickShell"
+                icon: "󰆍"
+                iconColor: pywal.primary
             }
 
             SettingsRow {
                 title: "Uptime"
                 subtitle: root.uptimeText
                 icon: "󰥔"
-                iconColor: pywal.info
+                iconColor: pywal.warning
+            }
+
+            RowLayout {
+                Layout.fillWidth: true
+                Item { Layout.fillWidth: true }
+                SettingsButton {
+                    label: root.copiedInfo ? "Copied!" : "Copy System Info"
+                    icon: root.copiedInfo ? "󰄬" : "󰅌"
+                    variant: root.copiedInfo ? "primary" : "default"
+                    onClicked: root.copySystemInfo()
+                }
             }
         }
 

@@ -142,6 +142,11 @@ ShellRoot {
         source: "modules/capture/CaptureOverlay.qml"
     }
 
+    LazyOverlay {
+        id: aboutOverlay
+        source: "modules/about/AboutWindow.qml"
+    }
+
     Connections {
         target: QsServices.Actions
         function onGuiRequested(action, args) {
@@ -299,6 +304,24 @@ ShellRoot {
             } else {
                 Quickshell.execDetached(["hyprctl", "dispatch", "submap", "reset"])
             }
+        }
+    }
+
+    IpcHandler {
+        target: "about"
+
+        function toggle(): void {
+            const w = aboutOverlay.ensureLoaded()
+            if (w) w.toggleMenu()
+        }
+
+        function open(): void {
+            const w = aboutOverlay.ensureLoaded()
+            if (w) w.openMenu()
+        }
+
+        function close(): void {
+            if (aboutOverlay.item) aboutOverlay.item.closeMenu()
         }
     }
 

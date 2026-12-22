@@ -52,6 +52,7 @@ PanelWindow {
     function closeMenu() {
         shouldShow = false
         query = ""
+        Clipboard.items = []
     }
 
     function toggleMenu() {

@@ -58,7 +58,7 @@ Singleton {
         stdout: StdioCollector {
             onStreamFinished: {
                 const lines = text.split("\n").filter(l => l.length > 0)
-                root.items = lines.slice(0, 200).map(raw => {
+                root.items = lines.slice(0, 100).map(raw => {
                     const tabIdx = raw.indexOf("\t")
                     const id = tabIdx >= 0 ? raw.slice(0, tabIdx) : raw
                     const body = tabIdx >= 0 ? raw.slice(tabIdx + 1) : raw
