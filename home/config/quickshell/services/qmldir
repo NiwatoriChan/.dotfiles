@@ -17,3 +17,4 @@ singleton Logger Logger.qml
 singleton Bluetooth Bluetooth.qml
 singleton Actions Actions.qml
 singleton HyprMonitors HyprMonitors.qml
+singleton Clipboard Clipboard.qml

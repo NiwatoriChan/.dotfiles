@@ -10,7 +10,9 @@
     brightnessctl
     grim
     slurp
+    wf-recorder
     wl-clipboard
+    cliphist
     swaybg
     networkmanagerapplet
     blueman
@@ -94,6 +96,9 @@
     ];
 
     programs.quickshell.enable = true;
+
+    # Clipboard history daemon (wl-paste --watch cliphist store)
+    services.cliphist.enable = true;
 
     home.sessionVariables = {
       FILEMANAGER = "thunar";
@@ -197,25 +202,7 @@
       };
     };
 
-    # Hyprland PolicyKit Authentication Agent for Wayland WMs (MangoWM, Hyprland)
-    systemd.user.services.hyprpolkitagent = {
-      Unit = {
-        Description = "Hyprland PolicyKit Authentication Agent";
-        PartOf = [ "graphical-session.target" ];
-        After = [ "graphical-session.target" ];
-        ConditionEnvironment = "WAYLAND_DISPLAY";
-      };
-      Service = {
-        Type = "simple";
-        ExecStart = "${pkgs.hyprpolkitagent}/libexec/hyprpolkitagent";
-        Restart = "on-failure";
-        RestartSec = 1;
-        TimeoutStopSec = 5;
-      };
-      Install = {
-        WantedBy = [ "graphical-session.target" ];
-      };
-    };
+    # Polkit authentication agent is provided natively by QuickShell (modules/polkit/PolkitDialog.qml)
 
     # Xfconf settings for Thunar default preferences
     xfconf.settings = {

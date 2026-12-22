@@ -68,8 +68,7 @@ Item {
         cursorShape: Qt.PointingHandCursor
         
         onClicked: {
-            // Execute shutdown command
-            Quickshell.execDetached(["systemctl", "poweroff"])
+            Quickshell.execDetached(["quickshell", "ipc", "call", "powermenu", "toggle"])
         }
     }
 }

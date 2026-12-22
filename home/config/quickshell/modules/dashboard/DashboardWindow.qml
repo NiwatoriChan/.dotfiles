@@ -76,6 +76,11 @@ PanelWindow {
     }
 
     function openDashboard() {
+        const mon = QsServices.Hypr.focusedMonitor
+        if (mon && mon.name) {
+            const found = Quickshell.screens.find(s => s.name === mon.name)
+            if (found) root.screen = found
+        }
         monthOffset = 0
         shouldShow = true
         Qt.callLater(() => panel.forceActiveFocus())

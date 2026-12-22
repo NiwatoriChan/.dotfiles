@@ -441,6 +441,7 @@ hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl set 5%-"), { loc
 hl.bind("Print", hl.dsp.exec_cmd("grim -g \"$(slurp)\" - | wl-copy"))
 hl.bind("CTRL + Print", hl.dsp.exec_cmd("grim - | wl-copy"))
 hl.bind("ALT + Print", hl.dsp.exec_cmd("grim -o $(hyprctl monitors -j | jq -r '.[] | select(.focused) | .name') - | wl-copy"))
+hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("quickshell ipc call capture toggle"))
 
 -- Lock / Switch to SDDM Greeter cleanly
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("dbus-send --system --type=method_call --print-reply --dest=org.freedesktop.DisplayManager /org/freedesktop/DisplayManager/Seat0 org.freedesktop.DisplayManager.Seat.SwitchToGreeter"))
@@ -622,6 +623,16 @@ hl.window_rule({
     name = "nm-connection-editor-float",
     match = { class = "^(nm-connection-editor)$" },
     float = true,
+})
+
+hl.window_rule({
+    name = "polkit-gnome-auth",
+    match = { class = "^(polkit-gnome-authentication-agent-1)$" },
+    float = true,
+    center = true,
+    pin = true,
+    no_blur = false,
+    opacity = "0.95 0.90",
 })
 
 hl.window_rule({

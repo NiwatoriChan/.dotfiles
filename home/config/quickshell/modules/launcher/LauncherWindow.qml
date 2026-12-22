@@ -550,7 +550,7 @@ PanelWindow {
             })
         } else {
             Quickshell.execDetached({
-                command: entry.command,
+                command: ["systemd-run", "--user", "--collect", "--quiet", ...entry.command],
                 workingDirectory: entry.workingDirectory
             })
         }

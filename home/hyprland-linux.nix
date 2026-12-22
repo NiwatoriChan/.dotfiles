@@ -297,6 +297,7 @@ in
     grim
     slurp
     wl-clipboard
+    cliphist
     swaybg
     networkmanagerapplet
     blueman

@@ -87,6 +87,11 @@ ShellRoot {
         }
     }
 
+    Loader {
+        id: polkitLoader
+        source: "modules/polkit/PolkitDialog.qml"
+    }
+
     LazyOverlay {
         id: launcherOverlay
         keepAlive: true
@@ -121,6 +126,21 @@ ShellRoot {
     LazyOverlay {
         id: actionHostOverlay
         source: "modules/actions/ActionHost.qml"
+    }
+
+    LazyOverlay {
+        id: powerMenuOverlay
+        source: "modules/powermenu/PowerMenuWindow.qml"
+    }
+
+    LazyOverlay {
+        id: clipboardOverlay
+        source: "modules/clipboard/ClipboardWindow.qml"
+    }
+
+    LazyOverlay {
+        id: captureOverlay
+        source: "modules/capture/CaptureOverlay.qml"
     }
 
     Connections {
@@ -280,6 +300,60 @@ ShellRoot {
             } else {
                 Quickshell.execDetached(["hyprctl", "dispatch", "submap", "reset"])
             }
+        }
+    }
+
+    IpcHandler {
+        target: "capture"
+
+        function toggle(): void {
+            const w = captureOverlay.ensureLoaded()
+            if (w) w.toggleMenu()
+        }
+
+        function open(): void {
+            const w = captureOverlay.ensureLoaded()
+            if (w) w.openMenu()
+        }
+
+        function close(): void {
+            if (captureOverlay.item) captureOverlay.item.closeMenu()
+        }
+    }
+
+    IpcHandler {
+        target: "clipboard"
+
+        function toggle(): void {
+            const w = clipboardOverlay.ensureLoaded()
+            if (w) w.toggleMenu()
+        }
+
+        function open(): void {
+            const w = clipboardOverlay.ensureLoaded()
+            if (w) w.openMenu()
+        }
+
+        function close(): void {
+            if (clipboardOverlay.item) clipboardOverlay.item.closeMenu()
+        }
+    }
+
+    IpcHandler {
+        target: "powermenu"
+
+        function toggle(): void {
+            const w = powerMenuOverlay.ensureLoaded()
+            if (w) w.toggleMenu()
+        }
+
+        function open(): void {
+            const w = powerMenuOverlay.ensureLoaded()
+            if (w) w.openMenu()
+        }
+
+        function close(): void {
+            if (powerMenuOverlay.item) powerMenuOverlay.item.closeMenu()
         }
     }
 

@@ -130,6 +130,10 @@ Item {
             spacing: 0
 
             Loader {
+                source: "components/ClipboardButton.qml"
+            }
+
+            Loader {
                 source: "components/BlueLight.qml"
             }
 
