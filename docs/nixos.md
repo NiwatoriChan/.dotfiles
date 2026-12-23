@@ -92,7 +92,7 @@ Specific system host modules override or add system services:
 
 ### 4. Jeff (`hosts/jeff`)
 - **Type**: Headless Server.
-- **Services**: Imports core server modules (`modules/server/default.nix`) enabling declarative Samba storage sharing, Jellyfin media streaming server, Transmission BitTorrent daemon, OpenVPN tunneling, local DNS resolution, Nginx reverse proxy, and the Homepage portal.
+- **Services**: Imports core server modules (`modules/server/default.nix`) enabling declarative Samba storage sharing, Jellyfin media streaming server, Transmission BitTorrent daemon, RomM, Forgejo self-hosted Git forge, OpenVPN tunneling, local DNS resolution, Nginx reverse proxy, and the Homepage portal.
 
 ### 5. Savage (*BETA*) (`hosts/savage`)
 - **Status**: Beta.
@@ -124,7 +124,8 @@ Unified server services are managed modularly under `modules/server/`:
 - **Samba Sharing** (`samba.nix`): Configures secure SMB folder sharing across the local network for system users.
 - **Transmission** (`transmission.nix`): Runs Transmission BitTorrent client daemon with custom ACLs and download directory bindings.
 - **RomM** (`romm.nix`): Retro game ROM manager and player powered by OCI containers (Podman), MariaDB, and game libraries at `/mnt/exp6/EXP6/ROMs`.
-- **Reverse Proxy, DNS & HTTPS** (`reverse-proxy.nix`, `dns.nix`): Local Nginx reverse proxy enforcing HTTPS (`forceSSL`) with automatic HTTP-to-HTTPS redirection across all `*.jeff.lan` services (`jeff.lan`, `jellyfin.jeff.lan`, `transmission.jeff.lan`, `romm.jeff.lan`). Wildcard SSL certificates and local Root CA are managed automatically and stored on the Partage drive (`/mnt/partage/ssl`).
+- **Forgejo** (`forgejo.nix`): Self-hosted Git forge (`forgejo.jeff.lan` / `git.jeff.lan`) with Git-over-SSH (`git@forgejo.jeff.lan`), Git LFS, Forgejo Actions, and RAID5 repository/backup storage at `/mnt/exp6/EXP6/Forgejo`.
+- **Reverse Proxy, DNS & HTTPS** (`reverse-proxy.nix`, `dns.nix`): Local Nginx reverse proxy enforcing HTTPS (`forceSSL`) with automatic HTTP-to-HTTPS redirection across all `*.jeff.lan` services (`jeff.lan`, `jellyfin.jeff.lan`, `transmission.jeff.lan`, `romm.jeff.lan`, `forgejo.jeff.lan`). Wildcard SSL certificates and local Root CA are managed automatically and stored on the Partage drive (`/mnt/partage/ssl`).
 
 ---
 

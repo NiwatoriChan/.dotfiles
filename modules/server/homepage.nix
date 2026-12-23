@@ -5,7 +5,7 @@
   services.homepage-dashboard = {
     enable = true;
     listenPort = 8082;
-    allowedHosts = "localhost,127.0.0.1,[::1],192.168.0.10,jeff.lan,jeff,localhost:8082,127.0.0.1:8082,[::1]:8082,192.168.0.10:8082,jeff.lan:8082,jeff:8082";
+    allowedHosts = "localhost,127.0.0.1,[::1],192.168.0.10,10.8.0.1,jeff.lan,jeff,niwatorichan.ddns.net,localhost:8082,127.0.0.1:8082,[::1]:8082,192.168.0.10:8082,10.8.0.1:8082,jeff.lan:8082,jeff:8082";
     # Basic configuration settings
     settings = {
 
@@ -60,7 +60,7 @@
           {
             Jellyfin = {
               icon = "jellyfin.png";
-              href = "http://192.168.0.10:8096";
+              href = "https://jellyfin.jeff.lan";
               description = "Media Streaming Server";
               widget = {
                 type = "jellyfin";
@@ -71,18 +71,18 @@
           {
             Transmission = {
               icon = "transmission.png";
-              href = "http://192.168.0.10:9091";
+              href = "https://transmission.jeff.lan";
               description = "Torrent Downloader";
               widget = {
                 type = "transmission";
-                url = "http://192.168.0.10:9091";
+                url = "http://127.0.0.1:9091";
               };
             };
           }
           {
             RomM = {
               icon = "romm.png";
-              href = "http://192.168.0.10:8083";
+              href = "https://romm.jeff.lan";
               description = "Retro ROM Manager & Player";
               widget = {
                 type = "romm";
@@ -93,11 +93,22 @@
         ];
       }
       {
+        "Development" = [
+          {
+            Forgejo = {
+              icon = "forgejo.png";
+              href = "https://forgejo.jeff.lan";
+              description = "Self-Hosted Git Forge";
+            };
+          }
+        ];
+      }
+      {
         "Network Services" = [
           {
             Samba = {
               icon = "samba.png";
-              href = "smb://localhost/private";
+              href = "smb://jeff.lan/private";
               description = "Samba File Share";
             };
           }

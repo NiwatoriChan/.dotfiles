@@ -27,6 +27,8 @@ The system uses unified module blocks under `modules/` to manage target packages
   - **Samba** (`samba.nix`): Restricted file sharing for the `niwatorichan` user.
   - **Jellyfin** (`jellyfin.nix`): Media streaming server with automated per-folder library mounting (`/mnt/exp6/EXP6/MEDIAX/Videos`).
   - **Transmission** (`transmission.nix`): BitTorrent client daemon and storage configuration.
+  - **RomM** (`romm.nix`): Retro game ROM manager and player (Podman + MariaDB).
+  - **Forgejo** (`forgejo.nix`): Self-hosted Git forge (`forgejo.jeff.lan`) with SSH, LFS, and RAID5 backups.
   - **Homepage** (`homepage.nix`): Dashboard portal for server metrics and services.
   - **Reverse Proxy** (`reverse-proxy.nix`) & **DNS** (`dns.nix`): Nginx reverse proxy and dnsmasq local resolution.
 

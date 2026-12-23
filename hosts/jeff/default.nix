@@ -1,4 +1,4 @@
-# Jeff — headless configuration scaffold
+# Jeff — home server & local workstation configuration
 { config, pkgs, lib, ... }:
 
 {
@@ -50,6 +50,14 @@
       RemainAfterExit = true;
       ExecStart = "${pkgs.zenstates}/bin/zenstates --c6-disable";
     };
+  };
+
+  # Keep the server awake (prevent accidental sleep/suspend from desktop/UPower sessions)
+  systemd.targets = {
+    sleep.enable = false;
+    suspend.enable = false;
+    hibernate.enable = false;
+    hybrid-sleep.enable = false;
   };
 
   # Terminal and Browser

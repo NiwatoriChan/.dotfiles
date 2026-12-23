@@ -12,6 +12,7 @@
     ./transmission.nix
     ./jellyfin.nix
     ./romm.nix
+    ./forgejo.nix
   ];
 
   # --- System-Level (NixOS) Configuration ---

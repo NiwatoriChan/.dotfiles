@@ -10,6 +10,8 @@ in
     enable = true;
     recommendedProxySettings = true;
     recommendedTlsSettings = true;
+    recommendedGzipSettings = true;
+    recommendedOptimisation = true;
 
     virtualHosts = {
       # Plain HTTP helper for downloading the Root CA certificate to mobile devices
@@ -41,7 +43,8 @@ in
       };
 
       "jeff.lan" = {
-        serverAliases = [ "192.168.0.10" "localhost" "127.0.0.1" "jeff" ];
+        default = true;
+        serverAliases = [ "192.168.0.10" "10.8.0.1" "localhost" "127.0.0.1" "jeff" "niwatorichan.ddns.net" ];
         forceSSL = true;
         sslCertificate = sslCert;
         sslCertificateKey = sslKey;
@@ -77,6 +80,24 @@ in
           proxyPass = "http://127.0.0.1:8083";
           proxyWebsockets = true;
         };
+      };
+      "forgejo.jeff.lan" = {
+        forceSSL = true;
+        sslCertificate = sslCert;
+        sslCertificateKey = sslKey;
+        extraConfig = ''
+          client_max_body_size 512M;
+        '';
+        locations."/" = {
+          proxyPass = "http://127.0.0.1:3000";
+          proxyWebsockets = true;
+        };
+      };
+      "git.jeff.lan" = {
+        forceSSL = true;
+        sslCertificate = sslCert;
+        sslCertificateKey = sslKey;
+        locations."/".return = "301 https://forgejo.jeff.lan$request_uri";
       };
     };
   };
