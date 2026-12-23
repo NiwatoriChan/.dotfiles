@@ -19,6 +19,19 @@
   # Networking (hostname set per-host)
   networking.networkmanager.enable = true;
 
+  # Static local host mappings for Jeff services (avoids LAN-wide DNS dependency on Jeff)
+  networking.hosts = {
+    "192.168.0.10" = [
+      "jeff.lan"
+      "jeff"
+      "forgejo.jeff.lan"
+      "git.jeff.lan"
+      "jellyfin.jeff.lan"
+      "transmission.jeff.lan"
+      "romm.jeff.lan"
+    ];
+  };
+
   # Locale & Timezone
   time.timeZone = "America/Toronto";
   i18n.defaultLocale = "en_CA.UTF-8";
