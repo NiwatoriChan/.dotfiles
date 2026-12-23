@@ -13,8 +13,8 @@
     ./storage.nix
   ];
 
-  # Kernel (CachyOS)
-  boot.kernelPackages = lib.mkForce pkgs.cachyosKernels.linuxPackages-cachyos-latest;
+  # Kernel (CachyOS LTS — required for nvidia legacy_580 compatibility)
+  boot.kernelPackages = lib.mkForce pkgs.cachyosKernels.linuxPackages-cachyos-lts;
 
   # Nvidia GPU support (GTX 1070 is Pascal, pre-Turing -> use proprietary closed driver)
   services.xserver.videoDrivers = [ "nvidia" ];
