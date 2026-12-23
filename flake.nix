@@ -4,11 +4,13 @@
       "https://cache.lantian.pub/lantian"
       "https://jovian.cachix.org"
       "https://noctalia.cachix.org"
+      "https://niwatorichan-dotfiles.cachix.org"
     ];
     extra-trusted-public-keys = [
       "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
       "jovian.cachix.org-1:8Vq4Txku6VZIRhYrHYki3Ab9XHJRoWmdYqMqj4rB/Uc="
       "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+      "niwatorichan-dotfiles.cachix.org-1:/s4BtnTiclB+18I4VBUKhFricgZloohebLruZIYMD7U="
     ];
   };
 
@@ -47,10 +49,8 @@
     };
 
     # Savage (the only Jovian host) runs on nixpkgs-unstable.
-    jovian = {
-      url = "github:Jovian-Experiments/Jovian-NixOS";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
+    # Not pinned to our nixpkgs so jovian.cachix.org binary cache keeps hitting.
+    jovian.url = "github:Jovian-Experiments/Jovian-NixOS";
 
     # Daily-updated Google Antigravity 2.0 (Hub), IDE, and CLI.
     antigravity-nix = {
