@@ -9,10 +9,7 @@ on:
       - flake.nix
       - flake.lock
       - hosts/savage/**
-      - hosts/common/**
-      - modules/**
-      - home/**
-      - lib/**
+      - modules/jovian-deck.nix
       - .github/workflows/build-savage.yml
 
 jobs:
@@ -40,5 +37,5 @@ jobs:
           name: ${{ vars.CACHIX_CACHE }}
           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
 
-      - name: Build Savage
-        run: nix build .#nixosConfigurations.Savage.config.system.build.toplevel --impure --print-build-logs
+      - name: Build Savage Jovian kernel
+        run: nix build .#nixosConfigurations.Savage.config.boot.kernelPackages.kernel --impure --print-build-logs
