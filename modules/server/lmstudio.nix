@@ -30,7 +30,6 @@ let
         gcc.cc.lib
         zlib
         openssl
-        libgomp
         stdenv.cc.cc.lib
       ];
     runScript = "bash";
