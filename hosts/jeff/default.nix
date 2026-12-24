@@ -10,6 +10,7 @@
     ../../modules/developpement.nix
     ../../modules/sunshine.nix
     ../../modules/server/noip.nix
+    ../../modules/server/lmstudio.nix
     ./storage.nix
   ];
 
