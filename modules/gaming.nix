@@ -1,6 +1,16 @@
 # Gaming system profile — Steam, Gamescope, Lutris, and Heroic
 { pkgs, ... }:
 
+let
+  calibrateLic3 = pkgs.writeShellScript "calibrate-lic3" ''
+    dev="$1"
+    evdev="${pkgs.linuxConsoleTools}/bin/evdev-joystick"
+    "$evdev" --evdev="$dev" --axis=0 --minimum=3000 --maximum=60000
+    "$evdev" --evdev="$dev" --axis=1 --minimum=3000 --maximum=62000
+    "$evdev" --evdev="$dev" --axis=3 --minimum=500 --maximum=58500
+    "$evdev" --evdev="$dev" --axis=4 --minimum=4000 --maximum=62000
+  '';
+in
 {
   environment.systemPackages = with pkgs; [
     lutris
@@ -18,6 +28,16 @@
     allowedTCPPorts = [ 47600 ];
     allowedUDPPorts = [ 47600 5353 ];
   };
+
+  # Extra dynamic libraries for unpatched game launchers/recomps (e.g. TotK Recomp)
+  programs.nix-ld.libraries = with pkgs; [
+    libdecor
+  ];
+
+  # SDL2/SDL3 mapping for PowerA Switch 2 controller over Bluetooth ("Lic3 Pro Controller"),
+  # overriding SDL3's wrong auto-generated fallback mapping
+  environment.sessionVariables.SDL_GAMECONTROLLERCONFIG =
+    "0500b0124c6963332050726f20436f00,Lic3 Pro Controller,a:b0,b:b1,back:b8,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b12,leftshoulder:b4,leftstick:b10,lefttrigger:b6,leftx:a0,lefty:a1,misc1:b13,rightshoulder:b5,rightstick:b11,righttrigger:b7,rightx:a2,righty:a3,start:b9,x:b2,y:b3,platform:Linux,";
 
   programs.gamescope = {
     enable = true;
@@ -70,6 +90,11 @@
 
   # Udev rules for gaming controllers (PlayStation DS4/DualSense, Xbox, Nintendo, etc.)
   services.udev.packages = [ pkgs.game-devices-udev-rules ];
+
+  # Calibrate Lic3 Pro Controller (PowerA Switch 2 Wireless) stick ranges globally
+  services.udev.extraRules = ''
+    ACTION=="add", SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="Lic3 Pro Controller", RUN+="${calibrateLic3} /dev/input/%k"
+  '';
 
   # Allow input-remapper GUI to run helper via pkexec without password prompt
   security.polkit.extraConfig = ''
