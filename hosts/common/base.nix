@@ -46,6 +46,10 @@
     zlib
     glibc
     curl
+    libdecor
+    wayland
+    fontconfig
+    freetype
   ];
 
   # SSH daemon configuration
