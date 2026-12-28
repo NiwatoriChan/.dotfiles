@@ -109,26 +109,31 @@ Singleton {
     // Read max brightness device
     Process {
         id: detectProc
-        command: ["sh", "-c", "ls -1 /sys/class/backlight 2>/dev/null | head -n 1"]
+        command: ["sh", "-c", "dev=$(ls -1 /sys/class/backlight 2>/dev/null | head -n 1); if [ -n \"$dev\" ]; then echo \"backlight:$dev\"; elif command -v ddcutil >/dev/null 2>&1; then echo \"ddc\"; else echo \"none\"; fi"]
         running: false
 
         stdout: StdioCollector {
             onStreamFinished: {
-                const dev = text.trim()
-                if (dev.length > 0) {
-                    root._backlightDevice = dev
+                const res = text.trim()
+                if (res.startsWith("backlight:")) {
+                    root._backlightDevice = res.slice("backlight:".length)
                     root._useDdc = false
                     updateTimer.interval = 200
                     root.readMaxBrightness()
-                } else {
+                    root.readBrightness()
+                    updateTimer.start()
+                } else if (res === "ddc") {
                     root._backlightDevice = ""
                     root._useDdc = true
                     root.maxValue = 100
                     updateTimer.interval = 5000
+                    root.readBrightness()
+                    updateTimer.start()
+                } else {
+                    root._backlightDevice = ""
+                    root._useDdc = false
+                    updateTimer.stop()
                 }
-
-                root.readBrightness()
-                updateTimer.start()
             }
         }
     }

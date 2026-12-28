@@ -132,9 +132,14 @@ Singleton {
     FileView {
         id: pywalFile
         path: QsConfig.Config.paths.pywalColors
+        printErrors: false
         watchChanges: true
         onLoaded: root.loadColors(text())
         onFileChanged: root.loadColors(text())
-        onLoadFailed: err => QsServices.Logger.warn("Pywal", `colors.json not loaded: ${FileViewError.toString(err)}`)
+        onLoadFailed: err => {
+            if (err !== FileViewError.FileNotFound) {
+                QsServices.Logger.warn("Pywal", `colors.json not loaded: ${FileViewError.toString(err)}`)
+            }
+        }
     }
 }

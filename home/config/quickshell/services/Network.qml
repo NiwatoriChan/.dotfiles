@@ -43,6 +43,7 @@ Singleton {
             const cfgHome = (xdg && xdg.length > 0) ? xdg : `${home}/.config`
             return `${cfgHome}/quickshell-host.json`
         }
+        printErrors: false
         watchChanges: true
         onFileChanged: reload()
         onLoaded: {
