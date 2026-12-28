@@ -40,3 +40,11 @@ jobs:
 
       - name: Build Savage Jovian kernel
         run: nix build .#nixosConfigurations.Savage.config.boot.kernelPackages.kernel --impure --accept-flake-config --print-build-logs
+
+      - name: Build Savage compiled-from-source packages
+        run: |
+          nix build --impure --accept-flake-config --print-build-logs \
+            .#nixosConfigurations.Savage.config.hardware.graphics.package \
+            .#nixosConfigurations.Savage.config.hardware.graphics.package32 \
+            .#nixosConfigurations.Savage.config.boot.kernelPackages.v4l2loopback \
+            .#nixosConfigurations.Savage.pkgs.stremio-linux-shell
