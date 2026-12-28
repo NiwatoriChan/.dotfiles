@@ -932,18 +932,19 @@ PanelWindow {
                                         sourceSize.width: 32
                                         sourceSize.height: 32
                                         smooth: true
+                                        asynchronous: true
                                         fillMode: Image.PreserveAspectFit
-                                        source: resultItem.modelData.iconPath ?? ""
+                                        source: resultItem.modelData ? (resultItem.modelData.iconPath ?? "") : ""
                                         visible: status === Image.Ready
                                     }
 
                                     Rectangle {
                                         anchors.fill: parent
                                         radius: 10
-                                        color: resultItem.modelData.isFavorite
+                                        color: (resultItem.modelData && resultItem.modelData.isFavorite)
                                             ? Qt.rgba(root.cPrimary.r, root.cPrimary.g, root.cPrimary.b, 0.22)
                                             : Qt.rgba(root.cPrimary.r, root.cPrimary.g, root.cPrimary.b, 0.12)
-                                        visible: !appIconImage.visible
+                                        visible: !(resultItem.modelData && resultItem.modelData.iconPath) || appIconImage.status !== Image.Ready
 
                                         Text {
                                             anchors.centerIn: parent

@@ -1,6 +1,6 @@
 # PwPoulet — physical machine config
 # To switch DE: change the profile import below
-{ pkgs, lib, ... }:
+{ pkgs, pkgs-unstable, lib, ... }:
 
 {
   imports = [
@@ -25,9 +25,15 @@
 
   environment.systemPackages = with pkgs; [
     blender
+    ddcutil
     gparted
     kdePackages.partitionmanager
+    pkgs-unstable.lmstudio
   ];
+
+  # Enable I2C for external monitor brightness control (ddcutil)
+  hardware.i2c.enable = true;
+  users.users.niwatorichan.extraGroups = [ "i2c" ];
 
   # Sunshine game streaming: target main desktop screen (DP-1)
   services.sunshine.settings = {
