@@ -48,3 +48,14 @@ jobs:
             .#nixosConfigurations.Savage.config.hardware.graphics.package32 \
             .#nixosConfigurations.Savage.config.boot.kernelPackages.v4l2loopback \
             .#nixosConfigurations.Savage.pkgs.stremio-linux-shell
+
+      - name: Build remaining Jovian source packages
+        run: |
+          nix build --impure --accept-flake-config --print-build-logs \
+            .#nixosConfigurations.Savage.pkgs.inputplumber \
+            .#nixosConfigurations.Savage.config.services.scx.package \
+            .#nixosConfigurations.Savage.pkgs.steamos-manager \
+            .#nixosConfigurations.Savage.pkgs.cecd \
+            .#nixosConfigurations.Savage.pkgs.powerbuttond \
+            .#nixosConfigurations.Savage.pkgs.steam_notif_daemon \
+            .#nixosConfigurations.Savage.pkgs.mesa
