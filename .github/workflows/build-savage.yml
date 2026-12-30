@@ -52,9 +52,9 @@ jobs:
       - name: Build remaining Jovian source packages
         run: |
           nix build --impure --accept-flake-config --print-build-logs \
-            .#nixosConfigurations.Savage.pkgs.inputplumber \
-            .#nixosConfigurations.Savage.pkgs.steamos-manager \
-            .#nixosConfigurations.Savage.pkgs.cecd \
-            .#nixosConfigurations.Savage.pkgs.powerbuttond \
-            .#nixosConfigurations.Savage.pkgs.steam_notif_daemon \
+            .#nixosConfigurations.Savage.pkgs.jovianPackages.inputplumber \
+            .#nixosConfigurations.Savage.pkgs.jovianPackages.steamos-manager \
+            .#nixosConfigurations.Savage.pkgs.jovianPackages.cecd \
+            .#nixosConfigurations.Savage.pkgs.jovianPackages.powerbuttond \
+            .#nixosConfigurations.Savage.pkgs.jovianPackages.steam_notif_daemon \
             .#nixosConfigurations.Savage.pkgs.mesa
