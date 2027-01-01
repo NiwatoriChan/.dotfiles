@@ -21,6 +21,7 @@ in
   programs.steam = {
     enable = true;
     remotePlay.openFirewall = true;
+    extest.enable = true;
   };
 
   # Recompia multiplayer (TCP/UDP 47600) and mDNS/DNS-SD discovery (UDP 5353)

@@ -168,6 +168,7 @@ end
 hl.config({
     cursor = {
         no_hardware_cursors = true,
+        hide_on_touch = false,
     },
     general = {
         -- Inner and outer gaps matching MangoWM setup
